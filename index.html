@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=0.5">
+  <title>Home | MahaGPT — Government of Maharashtra</title>
+  <meta name="description"
+    content="MahaGPT is an AI-powered knowledge assistant by Government of Maharashtra for GRs, Acts, Cabinet Decisions, Court Orders and more.">
+  <meta name="keywords"
+    content="MahaGPT, Government of Maharashtra, GR, Government Resolutions, Acts, Cabinet Decisions,Court Orders, AI Assistant">
+  <link rel="icon" type="image/png" href="assets/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Skip to Main Content</a>
+
+  <!-- ===== GIGW top strip: accessibility + govt identity ===== -->
+  <div class="gigw-strip">
+    <div class="gigw-strip-in">
+      <div class="gigw-left">
+        <div class="seg" role="group" aria-label="Font size">
+          <button onclick="setFont(-1)" aria-label="Decrease font size">A-</button>
+          <button onclick="setFont(0)" aria-label="Default font size">A</button>
+          <button onclick="setFont(1)" aria-label="Increase font size">A+</button>
+        </div>
+        <div class="seg" role="group" aria-label="Select language" id="langSeg">
+          <button data-lang="mr" onclick="setLang('mr')" lang="mr">मराठी</button>
+          <button data-lang="hi" onclick="setLang('hi')" lang="hi">हिंदी</button>
+          <button data-lang="en" class="active" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+      <div class="gigw-right">
+        <div class="gov-badge">
+          <div class="gov-emblem" aria-hidden="true">
+            <img src="assets/emblem.png" alt="">
+          </div>
+          <div class="gov-text">
+            <b>Government of Maharashtra</b>
+            <span lang="mr">महाराष्ट्र शासन</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="stride">
+          <img src="assets/emblem.png" alt="" style="height: 36px; width: auto;">
+          <div class="stride-text"><b
+              lang="mr">&#2350;&#2361;&#2366;&#2352;&#2366;&#2359;&#2381;&#2335;&#2381;&#2352;</b><span>MahaSTRIDE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ===== Main navigation ===== -->
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-in">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" /><text x="12" y="14.6" text-anchor="middle"
+              font-size="6.5" fill="#fff" stroke="none" font-weight="700" font-family="Inter,sans-serif">AI</text>
+            <path d="M9 6V3.5M15 6V3.5M9 20.5V18M15 20.5V18M6 9H3.5M6 15H3.5M20.5 9H18M20.5 15H18" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>MahaGPT</h1>
+          <p data-i18n="tagline">AI Knowledge Assistant<br>Government of Maharashtra</p>
+        </div>
+      </a>
+      <button class="nav-toggle" onclick="toggleNav()" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <div class="nav-links">
+        <a href="index.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V21h5v-6h4v6h5V9.5" />
+          </svg><span data-i18n="home">Home</span></a>
+        <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5" stroke-linecap="round" />
+            <circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none" />
+          </svg><span data-i18n="about">About</span></a>
+        <div class="dropdown">
+          <a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 016.5 3H12v16H6.5A2.5 2.5 0 004 21.5z" />
+              <path d="M20 5.5A2.5 2.5 0 0017.5 3H12v16h5.5a2.5 2.5 0 012.5 2.5z" />
+            </svg><span data-i18n="resources">Resources</span><svg class="caret" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
+          <div class="dropdown-menu">
+            <a href="gr.html">Government Resolutions (GRs)</a>
+            <a href="resources.html#acts">Acts, Rules &amp; Notifications</a>
+            <a href="resources.html#cabinet">Cabinet Decisions</a>
+            <a href="departments.html">Court Orders</a>
+          </div>
+        </div>
+        <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.7a16 16 0 006.2 6.2l1.1-1.15a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z" />
+          </svg><span data-i18n="contact">Contact</span></a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= Hero ================= -->
+  <header class="hero">
+    <div class="skyline" aria-hidden="true">
+      <img src="assets/mantralay.jpg" alt="">
+    </div>
+    <div class="hero-in">
+      <h2 data-i18n="heroTitle">Empowering Governance<br>through AI</h2>
+      <p data-i18n="heroSub">Trusted. Accurate. Accessible.</p>
+    </div>
+  </header>
+
+  <!-- ================= Chat panel ================= -->
+  <main class="wrap" id="main">
+    <section class="chat-card">
+      <div class="chat-head">
+        <div class="bot-avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <!-- Antenna -->
+            <line x1="32" y1="14" x2="32" y2="6" stroke="#0f2c66" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="32" cy="6" r="2.5" fill="#0f2c66" />
+
+            <!-- Head -->
+            <rect x="18" y="16" width="28" height="24" rx="12" stroke="#0f2c66" stroke-width="2.5" fill="#fff" />
+
+            <!-- Visor -->
+            <rect x="12" y="24" width="40" height="12" rx="6" fill="#0f2c66" />
+
+            <!-- Eyes -->
+            <circle cx="24" cy="30" r="3.5" fill="#fff" />
+            <circle cx="40" cy="30" r="3.5" fill="#fff" />
+
+            <!-- Body -->
+            <path d="M 14 56 C 14 46, 22 44, 32 44 C 42 44, 50 46, 50 56" stroke="#0f2c66" stroke-width="2.5"
+              stroke-linecap="round" />
+
+            <!-- Arms -->
+            <line x1="20" y1="51" x2="20" y2="56" stroke="#0f2c66" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="44" y1="51" x2="44" y2="56" stroke="#0f2c66" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="chat-title">
+          <h3><span data-i18n="welcome">Welcome to MahaGPT</span> 👋</h3>
+          <p data-i18n="welcomeSub">Your AI Assistant for Government Knowledge</p>
+        </div>
+        <div class="chat-actions">
+          <button class="btn-ghost" onclick="toggleExpand()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <title>Document</title>
+            </head>
+            <body>
+              
+            </body>
+          <button class="btn-ghost" onclick="clearChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6" />
+            </svg><span data-i18n="clear">Clear Chat</span></button>
+        </div>
+      </div>
+
+      <div class="chat-body">
+        <div class="chat-window" id="chatWindow">
+          <div class="intro-text" id="introBlock">
+            <p class="lead" data-i18n="introLead">I can help you find accurate and reliable information from official
+              government sources.</p>
+            <p class="ask" data-i18n="introAsk">You can ask me about:</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.5l2.3 2.3L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span data-i18n="c1">Government Resolutions (GRs)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.5l2.3 2.3L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span data-i18n="c2">Acts, Rules and Notifications</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.5l2.3 2.3L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span data-i18n="c3">Cabinet Decisions</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.5l2.3 2.3L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span data-i18n="c4">Court Orders and Judgments</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.5l2.3 2.3L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span data-i18n="c5">Policies, Circulars and more</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="about-card">
+          <div class="about-top">
+            <div class="chip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a56c4" stroke-width="1.5">
+                <rect x="7" y="7" width="10" height="10" rx="2" /><text x="12" y="14.4" text-anchor="middle"
+                  font-size="5.4" fill="#1a56c4" stroke="none" font-weight="700"
+                  font-family="Inter,sans-serif">AI</text>
+                <path
+                  d="M9.5 7V4.5M12 7V4.5M14.5 7V4.5M9.5 19.5V17M12 19.5V17M14.5 19.5V17M7 9.5H4.5M7 12H4.5M7 14.5H4.5M19.5 9.5H17M19.5 12H17M19.5 14.5H17"
+                  stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h4 data-i18n="aboutTitle">About MahaGPT</h4>
+              <p data-i18n="aboutBody">MahaGPT is an AI-powered knowledge assistant designed to help citizens and
+                government officials access authentic and up-to-date information from Government of Maharashtra.</p>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a56c4" stroke-width="2" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" />
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" />
+              </svg>
+              <span data-i18n="f1">Secure &amp;<br>Reliable</span>
+            </div>
+            <div class="feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a56c4" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
+              </svg>
+              <span data-i18n="f2">Multilingual<br>Support</span>
+            </div>
+            <div class="feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a56c4" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.2 2" stroke-linecap="round" />
+              </svg>
+              <span data-i18n="f3">Available<br>24/7</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="chatInput" placeholder="Type your question here...">
+        <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="#fff">
+            <path d="M3 20l19-8L3 4v6l13 2-13 2z" />
+          </svg>
+        </button>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a56c4" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" />
+          <circle cx="12" cy="11.5" r="2" fill="#1a56c4" stroke="none" />
+        </svg>
+        <span data-i18n="disclaimer">MahaGPT may display inaccurate information. Please verify critical
+          information.</span>
+      </div>
+    </section>
+
+    <!-- ================= Quick access cards ================= -->
+    <section class="cards">
+      <a class="qcard" href="gr.html#grs">
+        <div class="q-icon q-blue">
+          <svg viewBox="0 0 24 24" fill="#2563eb">
+            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+        </div>
+        <h5>GRs</h5>
+        <p data-i18n="grDesc">Access Government Resolutions and Orders</p>
+        <span class="view-more vm-blue"><span data-i18n="viewMore">View More</span><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16M13 5l7 7-7 7" />
+          </svg></span>
+      </a>
+      <a class="qcard" href="resources.html#acts">
+        <div class="q-icon q-green">
+          <svg viewBox="0 0 24 24" fill="#16a34a">
+            <rect x="11" y="5" width="2" height="15" rx="1"/>
+            <rect x="7" y="19" width="10" height="2" rx="1"/>
+            <rect x="9" y="17" width="6" height="2" rx="1"/>
+            <rect x="3" y="4" width="18" height="2" rx="1"/>
+            <path d="M4 6 L2 13 H6 Z"/>
+            <rect x="1" y="13" width="6" height="2" rx="1"/>
+            <path d="M20 6 L18 13 H22 Z"/>
+            <rect x="17" y="13" width="6" height="2" rx="1"/>
+          </svg>
+        </div>
+        <h5 data-i18n="acts">Acts</h5>
+        <p data-i18n="actsDesc">Browse Acts passed by Legislature</p>
+        <span class="view-more vm-green"><span data-i18n="viewMore">View More</span><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16M13 5l7 7-7 7" />
+          </svg></span>
+      </a>
+      <a class="qcard" href="resources.html#cabinet">
+        <div class="q-icon q-orange">
+          <svg viewBox="0 0 24 24" fill="#ea8a1e">
+            <circle cx="12" cy="7" r="2.5" />
+            <path d="M12 10.5c-2.5 0-5 1.5-5 4v2h10v-2c0-2.5-2.5-4-5-4z"/>
+            <circle cx="6" cy="9" r="2" />
+            <path d="M6 12c-1.8 0-3.5 1-3.5 2.5V17h4v-3c0-.6.4-1.2 1-1.5-.4-.3-.9-.5-1.5-.5z"/>
+            <circle cx="18" cy="9" r="2" />
+            <path d="M18 12c1.8 0 3.5 1 3.5 2.5V17h-4v-3c0-.6-.4-1.2-1-1.5.4-.3.9-.5 1.5-.5z"/>
+            <rect x="7" y="17" width="10" height="2" rx="0.5"/>
+            <rect x="9" y="19" width="2" height="3" rx="0.5"/>
+            <rect x="13" y="19" width="2" height="3" rx="0.5"/>
+          </svg>
+        </div>
+        <h5 data-i18n="cabinet">Cabinet Decisions</h5>
+        <p data-i18n="cabinetDesc">Explore Cabinet Decisions and Meeting Outcomes</p>
+        <span class="view-more vm-orange"><span data-i18n="viewMore">View More</span><svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16M13 5l7 7-7 7" />
+          </svg></span>
+      </a>
+      <a class="qcard" href="departments.html">
+        <div class="q-icon q-violet">
+          <svg viewBox="0 0 24 24" fill="#6d4fd8">
+            <path d="M5 19h14v2H5zM7 17h10v2H7z" />
+            <g transform="rotate(35, 12, 12) translate(-2, -1.5)">
+              <path d="M11 11h9v2h-9z" />
+              <path d="M7 6h4v12H7z" />
+              <path d="M6 4h6v2H6zM6 18h6v2H6z" />
+            </g>
+          </svg>
+        </div>
+        <h5 data-i18n="Departmental Websites">Departmental Websites</h5>
+        <p data-i18n="departmentalDesc">Search and view departmental websites</p>
+        <span class="view-more vm-violet"><span data-i18n="viewMore">View More</span><svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16M13 5l7 7-7 7" />
+          </svg></span>
+      </a>
+    </section>
+  </main>
+
+  <!-- ===== GIGW footer ===== -->
+  <footer>
+    <div class="foot-policy">
+        <a href="policies.html#copyright">Copyright Policy</a>
+        <a href="policies.html#hyperlink">Hyperlinking Policy</a>
+        <a href="policies.html#accessibility">Accessibility Statement</a>
+        <a href="screen-reader.html">Screen Reader Access</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="assets/emblem.png" alt="State Emblem — Government of Maharashtra" style="height:44px;width:auto">
+        <div><b>Government of Maharashtra</b><span lang="mr">महाराष्ट्र शासन</span></div>
+      </div>
+      <div class="badges" aria-label="Compliance">
+            
+          
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" />
+          
+      </div>
+      <div class="socials">
+        <span data-i18n="follow">Follow us on :</span>
+        <a class="soc fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24">
+            <path
+              d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V13h2.7v8z" />
+          </svg></a>
+        <a class="soc x" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24">
+            <path
+              d="M17.7 3H21l-7.1 8.1L22.2 21h-6.6l-5.1-6.2L4.6 21H1.3l7.6-8.7L1.8 3h6.7l4.6 5.7zM16.6 19h1.8L7.4 4.9H5.5z" />
+          </svg></a>
+        <a class="soc yt" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 12s0-3.3-.4-4.8a2.5 2.5 0 00-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 001.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.5.4-4.8.4-4.8zM10 15.5v-7l6 3.5z" />
+          </svg></a>
+      </div>
+    </div>
+
+    <div class="foot-disclaimer">
+      Content owned, maintained and updated by <b>Planning Department, Government of Maharashtra</b>.<br>
+      Designed, Developed and Hosted by <b>MITRA (Maharashtra Institution for Transformation)</b>.<br>
+      Useful links: <a href="https://www.india.gov.in" target="_blank" rel="noopener">National Portal of India</a>
+      &nbsp;|&nbsp;
+      <a href="https://www.maharashtra.gov.in" target="_blank" rel="noopener">Government of Maharashtra</a>
+      &nbsp;|&nbsp;
+      <a href="https://gr.maharashtra.gov.in" target="_blank" rel="noopener">GR Portal</a>
+    </div>
+
+    <div class="foot-meta">
+      <span>© 2025, <span data-i18n="rights">All Rights Reserved</span></span>
+      <span>Last Updated: <b id="lastUpdated">02 July 2026</b></span>
+      <span>Visitors: <b id="visitorCount">—</b></span>
+      <span>Best viewed in latest versions of Chrome, Firefox, Edge &amp; Safari</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+
+</html>

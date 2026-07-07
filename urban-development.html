@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Development Department - Government of Maharashtra</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f8fafc;
+    color: #1a2942;
+    font-size: 14px;
+  }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    background: #0a1e42;
+    color: #fff;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .top-bar-left { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.5px; }
+  .top-bar-emblem {
+    width: 26px; height: 26px;
+    background: #d4a24a;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+  }
+  .top-bar-right { display: flex; align-items: center; gap: 22px; }
+  .font-controls { display: flex; gap: 6px; }
+  .font-controls span {
+    width: 26px; height: 26px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .lang-controls { display: flex; gap: 14px; }
+  .lang-controls span { cursor: pointer; }
+  .lang-controls .active { border-bottom: 2px solid #f97316; padding-bottom: 3px; font-weight: 600; }
+  .top-search {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 5px 12px;
+    width: 220px;
+  }
+  .top-search input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    font-size: 13px;
+    flex: 1;
+  }
+  .top-search input::placeholder { color: rgba(255,255,255,0.5); }
+  .top-search button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: #fdf6e9;
+    padding: 32px 40px;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(to right, rgba(253,246,233,1) 0%, rgba(253,246,233,0.9) 40%, rgba(253,246,233,0.4) 70%, rgba(253,246,233,0.2) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'><g fill='none' stroke='%23e8a94a' stroke-width='1.2' opacity='0.7'><path d='M400 180 L400 130 Q410 100 420 130 L420 180'/><circle cx='410' cy='125' r='3'/><path d='M450 180 L450 140 L470 140 L470 120 L490 140 L490 180'/><path d='M520 180 L520 120 Q540 90 560 120 L560 180'/><circle cx='540' cy='115' r='4'/><path d='M600 180 L600 130 L620 130 L620 110 L640 110 L640 100 L660 100 L660 130 L680 130 L680 180'/><path d='M720 180 L720 120 Q750 80 780 120 L780 180'/><circle cx='750' cy='115' r='5'/><path d='M820 180 L820 130 L840 130 L840 105 L860 130 L860 180'/><path d='M900 180 L900 140 Q920 110 940 140 L940 180'/><path d='M980 180 L980 120 L1000 120 L1000 100 L1020 100 L1020 130 L1040 130 L1040 110 L1060 110 L1060 140 L1080 140 L1080 180'/><path d='M1120 180 L1120 130 Q1140 100 1160 130 L1160 180'/><circle cx='1140' cy='125' r='4'/><path d='M320 180 Q340 150 360 180'/><path d='M370 180 L380 165 L390 180'/><path d='M340 180 L340 170 L350 170 L350 180'/></g></svg>");
+    background-size: cover;
+    background-position: right center;
+  }
+  .header-title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #1a2942;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+  .header-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 16px;
+    color: #475569;
+    font-weight: 500;
+  }
+  .header-subtitle::before {
+    content: '';
+    width: 30px;
+    height: 3px;
+    background: #f97316;
+  }
+
+  /* ===== NAV ===== */
+  .main-nav {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 4px;
+  }
+  .main-nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 20px;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .main-nav a:hover { color: #1a2942; }
+  .main-nav a.active {
+    color: #1a2942;
+    border-bottom-color: #1a2942;
+    font-weight: 600;
+  }
+  .main-nav a.active svg { color: #2563eb; }
+  .main-nav svg { width: 16px; height: 16px; }
+  .udd-directory-btn {
+    background: #0a1e42;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+  }
+  .udd-directory-btn svg { width: 16px; height: 16px; }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-container {
+    padding: 24px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  /* ===== UD COLUMN CARDS ===== */
+  .ud-column {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  .ud-header {
+    padding: 24px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ud-header.ud1 { background: linear-gradient(135deg, #0a1e42 0%, #1e3a6e 100%); }
+  .ud-header.ud2 { background: linear-gradient(135deg, #0d5c3a 0%, #147a4d 100%); }
+  .ud-header::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 40%;
+    opacity: 0.15;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'><g fill='none' stroke='white' stroke-width='1.5'><path d='M200 120 L200 60 L220 60 L220 40 L240 40 L240 70 L260 70 L260 50 L280 50 L280 80 L300 80 L300 110 L320 110 L320 70'/><path d='M340 120 L340 70 Q360 40 380 70 L380 120'/><circle cx='360' cy='65' r='4'/></g></svg>");
+    background-size: cover;
+    pointer-events: none;
+  }
+  .ud-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ud-badge svg { width: 40px; height: 40px; color: rgba(255,255,255,0.9); }
+  .ud-header-content { position: relative; z-index: 1; }
+  .ud-label { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .ud-title { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .ud-desc { font-size: 13px; opacity: 0.85; line-height: 1.4; }
+
+  .ud-body {
+    padding: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ===== SECTION HEADINGS ===== */
+  .subsection-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 14px;
+  }
+  .subsection-title .icon-badge {
+    width: 26px; height: 26px;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .subsection-title .icon-badge svg { width: 14px; height: 14px; }
+  .subsection-title.green .icon-badge { background: #dcfce7; color: #15803d; }
+  .subsection-title.orange .icon-badge { background: #fed7aa; color: #c2410c; }
+  .subsection-title.red .icon-badge { background: #fee2e2; color: #b91c1c; }
+
+  /* ===== AUTHORITY CARDS ===== */
+  .authority-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .authority-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .authority-card:hover {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+  .letter-badge {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .lb-blue { background: #2563eb; }
+  .lb-blue-dark { background: #1e40af; }
+  .lb-orange { background: #f97316; }
+  .lb-green { background: #16a34a; }
+  .lb-red { background: #dc2626; }
+  .lb-gray { background: #4b5563; }
+  .lb-purple { background: #7c3aed; }
+  .authority-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 4px;
+  }
+  .authority-desc {
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    min-height: 45px;
+  }
+  .authority-link {
+    font-size: 11.5px;
+    color: #2563eb;
+    display: block;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    word-break: break-all;
+  }
+
+  /* Two-column subsection layout for Regulation / Metro Rail */
+  .split-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+  }
+  .split-row .authority-grid { grid-template-columns: 1fr; }
+  .split-row .metro-grid { grid-template-columns: 1fr 1fr; display: grid; gap: 10px; }
+
+  /* ===== CORE DEPT CARDS (UD-2 top) ===== */
+  .core-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+  }
+  .core-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+    height: 100%;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .core-card:hover {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+  .core-icon-wrap {
+    width: 54px; height: 54px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .core-icon-wrap svg { width: 28px; height: 28px; color: #fff; }
+  .core-green { background: #16a34a; }
+  .core-gray { background: #4b5563; }
+  .core-red { background: #dc2626; }
+  .core-purple { background: #7c3aed; }
+  .core-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1a2942;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    min-height: 44px;
+    height: 44px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .core-link {
+    font-size: 11.5px;
+    color: #2563eb;
+    display: block;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: auto;
+  }
+
+  /* ===== MUNICIPAL CORPORATIONS ===== */
+  .mc-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .mc-header-row .subsection-title { margin-bottom: 4px; }
+  .mc-count { color: #0d5c3a; }
+  .mc-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    margin-left: 36px;
+  }
+  .view-all-btn-inline {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #1a2942;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .mc-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 10px;
+    transition: box-shadow 0.15s;
+  }
+  .mc-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .mc-icon {
+    width: 22px; height: 22px;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mc-icon svg { width: 12px; height: 12px; }
+  .mc-content { min-width: 0; }
+  .mc-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a2942;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mc-link {
+    font-size: 10.5px;
+    color: #2563eb;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ===== EXPLORE BUTTONS ===== */
+  .explore-btn-wrap {
+    padding: 16px 22px 22px;
+    display: flex;
+    justify-content: center;
+  }
+  .explore-btn {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #1a2942;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .explore-btn::after { content: '→'; }
+
+  /* ===== QUICK INFORMATION ===== */
+  .quick-info-section {
+    margin: 0 40px 32px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .quick-info-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 18px;
+  }
+  .quick-info-title svg { width: 18px; height: 18px; color: #2563eb; }
+  .quick-info-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .info-card {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 18px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .info-icon-wrap {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .info-icon-wrap svg { width: 20px; height: 20px; }
+  .info-teal { background: #ccfbf1; color: #0f766e; }
+  .info-green { background: #dcfce7; color: #15803d; }
+  .info-red { background: #fee2e2; color: #b91c1c; }
+  .info-blue { background: #dbeafe; color: #1d4ed8; }
+  .info-orange { background: #fed7aa; color: #c2410c; }
+  .info-content h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 4px;
+  }
+  .info-content p {
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.4;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0a1e42;
+    color: #cbd5e1;
+    padding: 40px 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::after {
+    content: '';
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 35%;
+    height: 200px;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'><g fill='none' stroke='white' stroke-width='1.5'><path d='M50 200 L50 120 L70 120 L70 100 L90 100 L90 130 L110 130 L110 110 L130 110 L130 140 L150 140 L150 180'/><path d='M180 200 L180 120 Q210 80 240 120 L240 200'/><circle cx='210' cy='115' r='6'/><path d='M280 200 L280 130 L300 130 L300 105 L320 130 L320 200'/><path d='M340 200 L340 140 Q360 110 380 140 L380 200'/></g></svg>");
+    background-size: cover;
+    pointer-events: none;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 40px;
+    padding-bottom: 30px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-brand {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .footer-emblem {
+    width: 44px; height: 44px;
+    background: #d4a24a;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    flex-shrink: 0;
+  }
+  .footer-brand h4 {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .footer-brand .sub {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .footer-brand .tag {
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+  .footer-social a {
+    width: 32px; height: 32px;
+    background: #1e3a5f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: background 0.2s;
+  }
+  .footer-social a:hover { background: #f97316; }
+  .footer-social svg { width: 14px; height: 14px; }
+
+  .footer-col h5 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .footer-col ul li {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .footer-col ul li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a::before {
+    content: '›';
+    color: #f97316;
+    font-weight: 700;
+  }
+  .footer-col ul li a:hover { color: #fff; }
+
+  .footer-contact p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .footer-contact .contact-item {
+    margin-top: 12px;
+  }
+  .footer-contact strong { color: #fff; }
+
+  .footer-bottom {
+    border-top: 1px solid #1e3a5f;
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-legal { font-size: 12px; color: #94a3b8; }
+  .footer-legal-links { display: flex; gap: 24px; font-size: 12px; }
+  .footer-legal-links a { color: #cbd5e1; }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px; height: 40px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 50;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1280px) {
+    .authority-grid { grid-template-columns: repeat(2, 1fr); }
+    .core-grid { grid-template-columns: repeat(2, 1fr); }
+    .mc-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-info-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .main-container { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .header-title { font-size: 32px; }
+  }
+  @media (max-width: 640px) {
+    .main-nav { flex-direction: column; align-items: stretch; padding: 8px 16px; }
+    .main-nav ul { overflow-x: auto; }
+    .authority-grid, .core-grid, .mc-grid { grid-template-columns: 1fr; }
+    .quick-info-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    section, .main-container, .quick-info-section { padding-left: 16px; padding-right: 16px; margin-left: 0; margin-right: 0; }
+    .top-bar { padding: 10px 16px; flex-wrap: wrap; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <div class="top-bar-emblem"></div>
+    GOVERNMENT OF MAHARASHTRA
+  </div>
+  <div class="top-bar-right">
+    <div class="font-controls">
+      <span>A-</span><span>A</span><span>A+</span>
+    </div>
+    <div class="lang-controls">
+      <span>मराठी</span>
+      <span>हिंदी</span>
+      <span class="active">English</span>
+    </div>
+    <div class="top-search">
+      <input type="text" placeholder="Search...">
+      <button aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <h1 class="header-title">Urban Development<br>Department</h1>
+  <div class="header-subtitle">Building Sustainable &amp; Inclusive Cities</div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav class="main-nav">
+  <ul>
+    <li><a href="#" class="active">
+      
+    </a></li>
+    <li><a href="#">
+      
+    </a></li>
+    <li><a href="#">
+      
+    </a></li>
+    <li><a href="#">
+      
+    </a></li>
+    <li><a href="#">
+      
+    </a></li>
+    <li><a href="#">
+      
+    </a></li>
+  </ul>
+  
+</nav>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="main-container">
+
+  <!-- ===== UD-1 COLUMN ===== -->
+  <div class="ud-column">
+    <div class="ud-header ud1">
+      <div class="ud-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V8l6-4v17M10 21V11l6-4v14M16 21V13l4 2v6M4 21h20M8 12v.01M12 15v.01M18 18v.01"/></svg>
+      </div>
+      <div class="ud-header-content">
+        <div class="ud-label">UD - 1</div>
+        <div class="ud-title">Urban Development – 1</div>
+        <div class="ud-desc">Development Authorities, Corporations<br>&amp; Specialized Bodies</div>
+      </div>
+    </div>
+
+    <div class="ud-body">
+
+      <!-- Metropolitan / Regional Development Authorities -->
+      <div>
+        <div class="subsection-title">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          Metropolitan / Regional Development Authorities
+        </div>
+        <div class="authority-grid">
+          <div class="authority-card">
+            <div class="letter-badge lb-blue-dark">M</div>
+            <div class="authority-name">MMRDA</div>
+            <div class="authority-desc">Mumbai Metropolitan Region Development Authority</div>
+            <a href="https://mmrda.maharashtra.gov.in" class="authority-link">mmrda.maharashtra.gov.in</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-blue">C</div>
+            <div class="authority-name">CIDCO</div>
+            <div class="authority-desc">City &amp; Industrial Development Corporation</div>
+            <a href="https://cidco.maharashtra.gov.in" class="authority-link">cidco.maharashtra.gov.in</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-orange">P</div>
+            <div class="authority-name">PMRDA</div>
+            <div class="authority-desc">Pune Metropolitan Region Development Authority</div>
+            <a href="https://pmrda.gov.in" class="authority-link">pmrda.gov.in</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-blue-dark">N</div>
+            <div class="authority-name">NMRDA</div>
+            <div class="authority-desc">Nagpur Metropolitan Region Development Authority</div>
+            <a href="https://nmrda.org" class="authority-link">nmrda.org</a>
+          </div>
+        </div>
+        <div class="authority-grid">
+          <div class="authority-card">
+            <div class="letter-badge lb-blue">C</div>
+            <div class="authority-name">CSMDA</div>
+            <div class="authority-desc">Chhatrapati Sambhajinagar Metropolitan Region Dev. Authority</div>
+            <a href="https://csmda.in" class="authority-link">csmda.in</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-green">N</div>
+            <div class="authority-name">NMDA</div>
+            <div class="authority-desc">Nashik Metropolitan Region Development Authority</div>
+            <a href="https://nashiknmrda.in" class="authority-link">nashiknmrda.in</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-gray">N</div>
+            <div class="authority-name">NT</div>
+            <div class="authority-desc">Navi Mumbai Transportation</div>
+            <a href="https://nmtransport.org" class="authority-link">nmtransport.org</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-orange">K</div>
+            <div class="authority-name">KUADA</div>
+            <div class="authority-desc">Kalyan Urban Development Authority</div>
+            <a href="https://kuadakolhapur.org" class="authority-link">kuadakolhapur.org</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Housing & Rehabilitation -->
+      <div>
+        <div class="subsection-title">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          </span>
+          Housing &amp; Rehabilitation
+        </div>
+        <div class="authority-grid">
+          <div class="authority-card">
+            <div class="letter-badge lb-orange">C</div>
+            <div class="authority-name">CIDCO<br>Homes</div>
+            <div class="authority-desc">Housing &amp; Lottery Portal</div>
+            <a href="https://cidcohomes.com" class="authority-link">cidcohomes.com</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-blue">C</div>
+            <div class="authority-name">CIDCO<br>e-Auction</div>
+            <div class="authority-desc">Commercial Properties</div>
+            <a href="https://eauction.cidcoindia.com" class="authority-link">eauction.cidcoindia.com</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-orange">S</div>
+            <div class="authority-name">SRA<br>Mumbai</div>
+            <div class="authority-desc">Slum Rehabilitation Authority (Mumbai)</div>
+            <a href="https://srammr.maharashtra.gov.in" class="authority-link">https://srammr.maharashtra.gov.in</a>
+          </div>
+          <div class="authority-card">
+            <div class="letter-badge lb-blue">P</div>
+            <div class="authority-name">SRA<br>Pune</div>
+            <div class="authority-desc">Slum Rehabilitation Authority (Pune)</div>
+            <a href="https://srapune.gov.in" class="authority-link">srapune.gov.in</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulation + Metro Rail row -->
+      <div class="split-row">
+        <div>
+          <div class="subsection-title red">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg>
+            </span>
+            Regulation
+          </div>
+          <div class="authority-grid" style="grid-template-columns: 1fr;">
+            <div class="authority-card">
+              <div class="letter-badge lb-red">M</div>
+              <div class="authority-name">MahaRERA</div>
+              <div class="authority-desc">Maharashtra Real Estate Regulatory Authority</div>
+              <a href="https://maharera.mahaonline.gov.in" class="authority-link">maharera.mahaonline.gov.in</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="subsection-title green">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+            </span>
+            Metro Rail
+          </div>
+          <div class="metro-grid">
+            <div class="authority-card">
+              <div class="letter-badge lb-green">M</div>
+              <div class="authority-name">Maha Metro</div>
+              <div class="authority-desc">Maharashtra Metro Rail Nagpur &amp; Pune</div>
+              <a href="https://mahametro.org" class="authority-link">mahametro.org</a>
+            </div>
+            <div class="authority-card">
+              <div class="letter-badge lb-orange">M</div>
+              <div class="authority-name">Mumbai Metro</div>
+              <div class="authority-desc">MMRDA se under</div>
+              <a href="https://mmrcl.maharashtra.gov.in" class="authority-link">mmrcl.maharashtra.gov.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+  </div>
+
+  <!-- ===== UD-2 COLUMN ===== -->
+  <div class="ud-column">
+    <div class="ud-header ud2">
+      <div class="ud-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/><circle cx="12" cy="9" r="1.2"/></svg>
+      </div>
+      <div class="ud-header-content">
+        <div class="ud-label">UD - 2</div>
+        <div class="ud-title">Urban Development – 2</div>
+        <div class="ud-desc">Municipal Administration<br>&amp; Local Bodies</div>
+      </div>
+    </div>
+
+    <div class="ud-body">
+
+      <!-- Core Departments -->
+      <div>
+        <div class="subsection-title green">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          Core Departments &amp; Directorates (UD - 2)
+        </div>
+        <div class="core-grid">
+          <div class="core-card">
+            <div class="core-icon-wrap core-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div class="core-name">Urban Development Department (UDD)</div>
+            <a href="https://urban.maharashtra.gov.in" class="core-link">urban.maharashtra.gov.in</a>
+          </div>
+          <div class="core-card">
+            <div class="core-icon-wrap core-gray">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V11l9-7 9 7v10"/><path d="M9 21v-6h6v6"/><path d="M9 8h6"/></svg>
+            </div>
+            <div class="core-name">Directorate of Municipal Administration (DMA)</div>
+            <a href="https://mahadma.maharashtra.gov.in" class="core-link">https://mahadma.mahara</a>
+          </div>
+          <div class="core-card">
+            <div class="core-icon-wrap core-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 016 6c0 3-2 5-2 7a4 4 0 01-8 0c0-2-2-4-2-7a6 6 0 016-6z"/></svg>
+            </div>
+            <div class="core-name">Directorate of Fire Services</div>
+            <a href="https://dfs.mah.gov.in" class="core-link">dfs.mah.gov.in</a>
+          </div>
+          <div class="core-card">
+            <div class="core-icon-wrap core-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            </div>
+            <div class="core-name">Maharashtra Housing &amp; Area Development Authority (MHADA)</div>
+            <a href="https://mhada.gov.in" class="core-link">mhada.gov.in</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Municipal Corporations -->
+      <div>
+        <div class="mc-header-row">
+          <div>
+            <div class="subsection-title green" style="margin-bottom:2px;">
+              <span class="icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+              </span>
+              Municipal Corporations <span class="mc-count">(29)</span>
+            </div>
+            <div class="mc-subtitle">All Municipal Corporations under Urban Development – 2</div>
+          </div>
+          
+        </div>
+
+        <div class="mc-grid">
+          <!-- All 29 MCs -->
+          <a href="https://amc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Ahilyanagar MC</div><div class="mc-link">amc.gov.in</div></div></a>
+          <a href="https://amcakola.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Akola MC</div><div class="mc-link">akolamc.in</div></div></a>
+          <a href="https://amtcorp.org" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Amravati MC</div><div class="mc-link">amravati.mc</div></div></a>
+
+          <a href="https://www.bncmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Bhiwandi Nizampur</div><div class="mc-link">bncmc.gov.in</div></div></a>
+          <a href="https://portal.mcgm.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">BMC (Mumbai)</div><div class="mc-link">mcgm.gov.in</div></div></a>
+          <a href="https://www.cmcchandrapur.com" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Chandrapur MC</div><div class="mc-link">cmcchandrapur.com</div></div></a>
+
+          <a href="https://aurangabadmahapalika.org" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">CSMC (Sambhajinagar)</div><div class="mc-link">csambhajinagarmc.in</div></div></a>
+          <a href="http://www.dhulecorporation.org" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Dhule MC</div><div class="mc-link">dhulecorporation.in</div></div></a>
+          <a href="https://ichalkaranjimnp.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Ichalkaranji MC</div><div class="mc-link">ichalkaranjimc.in</div></div></a>
+
+          <a href="http://www.jcmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Jalgaon MC</div><div class="mc-link">jcmc.gov.in</div></div></a>
+          <a href="https://jcmcjalna.org" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Jalna MC</div><div class="mc-link">jalnamc.org</div></div></a>
+          <a href="https://kdmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">KDMC (Kalyan-Dombivli)</div><div class="mc-link">kdmc.gov.in</div></div></a>
+
+          <a href="https://www.kolhapurcorporation.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Kolhapur MC</div><div class="mc-link">kolhapurcorporation.gov.in</div></div></a>
+          <a href="https://mclatur.org" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Latur MC</div><div class="mc-link">mcclatur.org</div></div></a>
+          <a href="https://malegaoncorporation.org" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Malegaon MC</div><div class="mc-link">malegaoncorporation.in</div></div></a>
+
+          <a href="https://www.mbmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Mira Bhayandar MC</div><div class="mc-link">mbmc.gov.in</div></div></a>
+          <a href="https://www.nmcnagpur.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Nagpur MC</div><div class="mc-link">nagpurmc.gov.in</div></div></a>
+          <a href="https://www.nwcmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Nanded Waghala</div><div class="mc-link">nmcnanded.gov.in</div></div></a>
+
+          <a href="https://www.nmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Nashik MC (NMC)</div><div class="mc-link">nmc.gov.in</div></div></a>
+          <a href="https://www.nmmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">NMMC (Navi Mumbai)</div><div class="mc-link">nmmc.gov.in</div></div></a>
+          <a href="https://www.panvelcorporation.com" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Parner MC</div><div class="mc-link">parnercorporation.com</div></div></a>
+
+          <a href="http://www.pcmcparbhani.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Parbhani MC</div><div class="mc-link">parbhanimunicipal.gov.in</div></div></a>
+          <a href="https://www.pcmcindia.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">PCMC (Pimpri Chinchwad)</div><div class="mc-link">pcmcindia.gov.in</div></div></a>
+          <a href="https://pmc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">PMC (Pune)</div><div class="mc-link">pmc.gov.in</div></div></a>
+
+          <a href="https://smkc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">SMC (Sangli-Miraj)</div><div class="mc-link">smc.gov.in</div></div></a>
+          <a href="https://www.solapurcorporation.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Solapur MC</div><div class="mc-link">solapurcorporation.gov.in</div></div></a>
+          <a href="https://thanecity.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Thane MC</div><div class="mc-link">thanecity.gov.in</div></div></a>
+
+          <a href="http://www.umc.gov.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">Ulhasnagar MC</div><div class="mc-link">umc.gov.in</div></div></a>
+          <a href="https://vvcmc.in" class="mc-card"><span class="mc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/></svg></span><div class="mc-content"><div class="mc-name">VVMC (Vasai-Virar)</div><div class="mc-link">vvmc.in</div></div></a>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</div>
+
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-emblem"></div>
+        <div>
+          <h4>Urban Development Department</h4>
+          <div class="sub">Government of Maharashtra</div>
+          <div class="tag">Building Sustainable &amp; Inclusive Cities</div>
+        </div>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.998 2.998 0 00-2.11-2.117C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.388.569A2.998 2.998 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.998 2.998 0 002.11 2.117C4.495 20.5 12 20.5 12 20.5s7.505 0 9.388-.569a2.998 2.998 0 002.11-2.117C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.75 15.568V8.432L15.818 12 9.75 15.568z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+    </div>
+
+    <div class="footer-col">
+      <h5>Related Portals</h5>
+      <ul>
+        <li><a href="https://maharashtra.gov.in" target="_blank">Government of Maharashtra</a></li>
+        <li><a href="https://mahait.gov.in" target="_blank">MahaIT</a></li>
+        <li><a href="https://maharera.mahaonline.gov.in" target="_blank">MahaRERA</a></li>
+        <li><a href="https://mahaonline.gov.in" target="_blankx">MahaOnline</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h5>Contact Us</h5>
+      <p>Urban Development Department</p>
+      <p>Mantralaya, Mumbai - 400032</p>
+      <div class="contact-item">
+        <p><strong>Email:</strong> udd@maharashtra.gov.in</p>
+        <p><strong>Phone:</strong> 022-2202 XXXX</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-legal">© 2025 Urban Development Department, Government of Maharashtra. All Rights Reserved.</div>
+    <div class="footer-legal-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Accessibility Statement</a>
+    </div>
+  </div>
+</footer>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a2942" stroke-width="2"><path d="M5 15l7-7 7 7"/></svg>
+</div>
+
+</body>
+</html>

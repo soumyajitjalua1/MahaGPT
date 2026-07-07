@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government Resolutions & Ease of Doing Business | MahaGPT</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    background: #f5f7fa;
+    color: #1f2937;
+    line-height: 1.6;
+  }
+
+  /* Top Government Strip */
+  .gov-strip {
+    background: #1a3a6c;
+    color: #fff;
+    font-size: 12px;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gov-strip a { color: #fff; text-decoration: none; margin-left: 16px; }
+
+  /* Header */
+  header {
+    background: #fff;
+    border-bottom: 3px solid #ff9933;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .emblem {
+    width: 52px; height: 52px;
+    background: #1a3a6c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff9933;
+    font-weight: bold;
+    font-size: 22px;
+  }
+  .header-text h1 { font-size: 18px; color: #1a3a6c; }
+  .header-text p { font-size: 13px; color: #555; }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    background: #eef2f7;
+    padding: 10px 24px;
+    font-size: 13px;
+    color: #555;
+  }
+  .breadcrumb a { color: #1a3a6c; text-decoration: none; }
+  .breadcrumb span { margin: 0 6px; color: #999; }
+
+  /* Main container */
+  .container {
+    max-width: 1180px;
+    margin: 24px auto;
+    padding: 0 24px;
+  }
+
+  /* Page Title */
+  .page-title {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .page-title h2 {
+    font-size: 26px;
+    color: #1a3a6c;
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #ff9933;
+  }
+  .page-title p {
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+  }
+
+  /* GR Link Card - TOP */
+  .gr-card {
+    background: linear-gradient(135deg, #1a3a6c 0%, #2c5aa0 100%);
+    color: #fff;
+    border-radius: 10px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    box-shadow: 0 6px 20px rgba(26, 58, 108, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .gr-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(26, 58, 108, 0.35);
+  }
+  .gr-card-left { display: flex; align-items: center; gap: 20px; }
+  .gr-icon {
+    width: 64px; height: 64px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid #ff9933;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .gr-info h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+  .gr-info p {
+    font-size: 14px;
+    color: #d0dcf0;
+  }
+  .gr-info .url {
+    font-size: 13px;
+    color: #ff9933;
+    margin-top: 4px;
+    font-family: 'Courier New', monospace;
+  }
+  .gr-arrow {
+    background: #ff9933;
+    color: #1a3a6c;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  /* ============ EODB REPOSITORY ============ */
+  .eodb-section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .eodb-intro {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .eodb-intro h3 {
+    color: #1a3a6c;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .eodb-intro p {
+    color: #666;
+    font-size: 14px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 20px;
+  }
+  .tab {
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab:hover { color: #1a3a6c; background: #f9fbfd; }
+  .tab.active {
+    color: #1a3a6c;
+    border-bottom-color: #ff9933;
+    background: #f9fbfd;
+  }
+  .tab .count-badge {
+    background: #e2e8f0;
+    color: #555;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .tab.active .count-badge {
+    background: #ff9933;
+    color: #fff;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    background: #f9fbfd;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+  .filter-item label {
+    display: block;
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .filter-item input,
+  .filter-item select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fff;
+  }
+  .filter-item input:focus,
+  .filter-item select:focus {
+    outline: none;
+    border-color: #1a3a6c;
+    box-shadow: 0 0 0 2px rgba(26,58,108,0.15);
+  }
+  .btn-search {
+    background: #1a3a6c;
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-search:hover { background: #142c54; }
+
+  /* Repository Table */
+  .repo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .repo-header .sort-info {
+    font-size: 13px;
+    color: #666;
+  }
+  .repo-header .sort-info b { color: #1a3a6c; }
+
+  table.gr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table.gr-table thead {
+    background: #1a3a6c;
+    color: #fff;
+  }
+  table.gr-table th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  table.gr-table th:last-child { text-align: center; }
+  table.gr-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef2f7;
+    vertical-align: top;
+  }
+  table.gr-table tbody tr {
+    transition: background 0.15s;
+  }
+  table.gr-table tbody tr:hover { background: #f9fbfd; }
+  table.gr-table tbody tr:last-child td { border-bottom: none; }
+
+  .date-badge {
+    display: inline-block;
+    background: #eef2f7;
+    color: #1a3a6c;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .gr-no {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #555;
+  }
+  .subject {
+    color: #1a3a6c;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .subject:hover { text-decoration: underline; }
+  .dept-tag {
+    display: inline-block;
+    font-size: 11px;
+    background: #fff3e0;
+    color: #b26a00;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #ffcc80;
+  }
+  .btn-view {
+    background: #ff9933;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-view:hover { background: #e6801a; }
+
+  /* Tab content */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .pagination button {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #555;
+  }
+  .pagination button.active {
+    background: #1a3a6c;
+    color: #fff;
+    border-color: #1a3a6c;
+  }
+  .pagination button:hover:not(.active) { background: #f0f4f9; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    background: #1a3a6c;
+    color: #d0dcf0;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+    .btn-search { grid-column: span 2; }
+    table.gr-table { font-size: 12px; }
+    table.gr-table th, table.gr-table td { padding: 10px 8px; }
+  }
+  @media (max-width: 640px) {
+    .gr-card { flex-direction: column; text-align: center; gap: 16px; }
+    .gr-card-left { flex-direction: column; }
+    .header-text h1 { font-size: 16px; }
+    .tabs { flex-direction: column; }
+    .filter-bar { grid-template-columns: 1fr; }
+    .btn-search { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Government Strip -->
+<div class="gov-strip">
+  <span>Government of Maharashtra | महाराष्ट्र शासन</span>
+  <div>
+    <a href="#">Skip to Content</a>
+    <a href="#">Screen Reader</a>
+    <a href="#">A- A A+</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="emblem">म</div>
+  <div class="header-text">
+    <h1>MahaGPT — Maharashtra Knowledge Portal</h1>
+    <p>Planning Department | Government of Maharashtra</p>
+  </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="#">Home</a> <span>›</span>
+  <a href="#">Departments</a> <span>›</span>
+  Cabinet Decisions.
+</div>
+
+<!-- Main -->
+<div class="container">
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h2>Cabinet Decisions</h2>
+    <p>Maharashtra state cabinet meeting usually held on every Wednesday and the decisions in the meeting are made available for all.</p>
+  </div>
+
+  <!-- GR Link Card (TOP) -->
+  <a href="https://maharashtra.gov.in/Site/ViewPDFList?doctype=R/m8/CavzsOmBKuREE9kWgvI09nVvwQImYMEm1tPfTwRcIKkAeQzS1L5_1VU1b8Nt26E0_bWmVDE26DJBQMJznfvpERSjMkTAmFBZN2sogc=" target="_blank" rel="noopener" class="gr-card">
+    <div class="gr-card-left">
+      <div class="gr-icon">📜</div>
+      <div class="gr-info">
+        <h3>Cabinet Decision Portal</h3>
+        <p>Official repository of all Maharashtra Cabinet Decisions</p>
+        <div class="url">https://maharashtra.gov.in ↗</div>
+      </div>
+    </div>
+    <div class="gr-arrow">→</div>
+  </a>
+
+  
+    
+
+    
+
+  
+</div>
+
+<!-- Footer -->
+<footer>
+  © 2026 MahaGPT | Planning Department, Government of Maharashtra | GIGW 3.0 Compliant
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Filter function (basic client-side demo)
+  function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const dept = document.getElementById('deptFilter').value.toLowerCase();
+    const from = document.getElementById('fromDate').value;
+    const to = document.getElementById('toDate').value;
+
+    document.querySelectorAll('.tab-content table tbody tr').forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const rowDate = new Date(row.querySelector('.date-badge').innerText);
+      let show = true;
+      if (q && !text.includes(q)) show = false;
+      if (dept && !text.includes(dept)) show = false;
+      if (from && rowDate < new Date(from)) show = false;
+      if (to && rowDate > new Date(to)) show = false;
+      row.style.display = show ? '' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>

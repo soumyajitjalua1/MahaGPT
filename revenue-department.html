@@ -1,0 +1,1026 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Department - Government of Maharashtra</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #1a2942;
+    font-size: 14px;
+  }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  .top-bar {
+    background: #0a1e42;
+    color: #fff;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .top-bar-left { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.5px; }
+  .top-bar-emblem {
+    width: 26px; height: 26px;
+    background: #d4a24a;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+  }
+  .top-bar-right { display: flex; align-items: center; gap: 22px; }
+  .font-controls { display: flex; gap: 6px; }
+  .font-controls span {
+    width: 26px; height: 26px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .lang-controls { display: flex; gap: 14px; }
+  .lang-controls span { cursor: pointer; }
+  .lang-controls .active { border-bottom: 2px solid #f97316; padding-bottom: 3px; font-weight: 600; }
+  .top-search {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 5px 12px;
+    width: 220px;
+  }
+  .top-search input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    font-size: 13px;
+    flex: 1;
+  }
+  .top-search input::placeholder { color: rgba(255,255,255,0.5); }
+  .top-search button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  } 
+  /* ===== HEADER ===== */
+  .header {
+    background: #fdf6e9;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    background-image:
+      linear-gradient(to right, rgba(253,246,233,0.3), rgba(253,246,233,0.9) 30%, rgba(253,246,233,0.9) 70%, rgba(253,246,233,0.3)),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'><g fill='none' stroke='%23e8a94a' stroke-width='1.2' opacity='0.6'><path d='M20 180 L20 120 L40 120 L40 100 L60 100 L60 130 L80 130 L80 110 L100 110 L100 140 L120 140 L120 170 L140 170 L140 130 Q150 100 160 130 L160 170 L180 170 L180 140 L200 140 L200 170'/><path d='M240 170 L240 120 Q260 90 280 120 L280 170'/><circle cx='260' cy='115' r='4'/><path d='M320 170 L320 110 L340 110 L340 90 L360 110 L360 170'/><path d='M420 170 L420 120 Q450 80 480 120 L480 170'/><path d='M1180 180 L1180 120 L1160 120 L1160 100 L1140 100 L1140 130 L1120 130 L1120 110 L1100 110 L1100 140 L1080 140 L1080 170 L1060 170 L1060 130 Q1050 100 1040 130 L1040 170 L1020 170 L1020 140 L1000 140 L1000 170'/><path d='M960 170 L960 120 Q940 90 920 120 L920 170'/><circle cx='940' cy='115' r='4'/><path d='M880 170 L880 110 L860 110 L860 90 L840 110 L840 170'/><path d='M780 170 L780 120 Q750 80 720 120 L720 170'/></g></svg>");
+    background-size: cover;
+    background-position: center;
+  }
+  .header-center {
+    flex: 1;
+    text-align: center;
+  }
+  .header-emblem {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 6px;
+    background: #d4a24a;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+  }
+  .header-govt-name {
+    font-size: 18px;
+    color: #1a2942;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .header-dept-title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #1a2942;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    letter-spacing: -0.5px;
+  }
+  .header-dept-title::before,
+  .header-dept-title::after {
+    content: '';
+    width: 40px;
+    height: 3px;
+    background: #f97316;
+  }
+  .header-search {
+    position: absolute;
+    top: 24px;
+    right: 40px;
+    display: flex;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .header-search input {
+    padding: 8px 12px;
+    border: none;
+    outline: none;
+    width: 200px;
+    font-size: 13px;
+  }
+  .header-search button {
+    background: #1a2942;
+    color: #fff;
+    border: none;
+    padding: 0 14px;
+    cursor: pointer;
+  }
+
+  /* ===== NAV ===== */
+  .main-nav {
+    background: #0a1e42;
+    padding: 0 40px;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 4px;
+  }
+  .main-nav li {
+    position: relative;
+  }
+  .main-nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 22px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .main-nav a:hover { background: rgba(255,255,255,0.05); }
+  .main-nav a.active {
+    border-bottom: 3px solid #f97316;
+  }
+  .main-nav .caret { font-size: 10px; opacity: 0.7; }
+
+  /* ===== SECTION HEADINGS ===== */
+  section { padding: 10px 40px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    color: #1a2942;
+  }
+
+  /* ===== MAIN WEBSITES ===== */
+  .websites-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  .website-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .website-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .card-icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .card-icon-wrap svg { width: 32px; height: 32px; }
+  .icon-bg-pink { background: #fde2e2; color: #d97b7b; }
+  .icon-bg-orange { background: #fde4c9; color: #d99456; }
+  .icon-bg-purple { background: #ede0f5; color: #9a7bc0; }
+  .icon-bg-green { background: #d9ecdb; color: #5ba569; }
+  .icon-bg-peach { background: #fde0d0; color: #d68050; }
+  .icon-bg-blue { background: #d9e6f5; color: #5c8ac0; }
+  .icon-bg-yellow { background: #f7e8b8; color: #b8933a; }
+  .icon-bg-teal { background: #cfe7e5; color: #4a9c96; }
+  .icon-bg-mauve { background: #ecd8e8; color: #a26fa0; }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 6px;
+  }
+  .card-subtitle {
+    font-size: 12.5px;
+    color: #64748b;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .card-link {
+    font-size: 12.5px;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-link::after {
+    content: '↗';
+    font-size: 11px;
+  }
+
+  /* ===== DIVISIONAL COMMISSIONERS ===== */
+  .divisions-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .division-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: box-shadow 0.2s;
+  }
+  .division-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .division-icon-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .division-icon-wrap svg { width: 44px; height: 44px; }
+  .division-name-en {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2942;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  .division-name-mr {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+  .division-link {
+    font-size: 12px;
+    color: #2563eb;
+    word-break: break-all;
+  }
+
+  .view-all-btn-wrap { text-align: center; margin-top: 24px; }
+  .view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #1a2942;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .view-all-btn:hover { background: #f9fafb; }
+
+  /* ===== DISTRICT COLLECTOR OFFICES ===== */
+  .district-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .district-controls {
+    display: flex;
+    gap: 12px;
+  }
+  .district-controls select,
+  .district-controls input {
+    padding: 8px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+  }
+  .district-controls select { min-width: 160px; cursor: pointer; }
+  .district-controls input { min-width: 180px; }
+
+  .districts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .district-block {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .district-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .district-block-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a2942;
+  }
+  .district-block-title svg { width: 26px; height: 26px; }
+  .district-count-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .district-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    padding: 12px 0;
+    border-top: 1px solid #f1f5f9;
+  }
+  .district-list li {
+    font-size: 13px;
+    color: #334155;
+    position: relative;
+    padding-left: 14px;
+  }
+  .district-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #94a3b8;
+  }
+  .explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #2563eb;
+    font-size: 13px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    width: 100%;
+  }
+  .explore-link::after { content: '→'; }
+
+  .info-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-top: 24px;
+  }
+  .info-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e40af;
+    font-size: 13.5px;
+  }
+  .info-banner-icon {
+    width: 22px;
+    height: 22px;
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .info-banner-btn {
+    background: #1a2942;
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-banner-btn::after { content: '→'; }
+
+  /* ===== QUICK SERVICES ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14px;
+  }
+  .service-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .service-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .service-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .service-icon-wrap svg { width: 22px; height: 22px; }
+  .service-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1a2942;
+    line-height: 1.3;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0a1e42;
+    color: #cbd5e1;
+    padding: 40px 40px 0;
+    margin-top: 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr 1fr;
+    gap: 40px;
+    padding-bottom: 30px;
+  }
+  .footer-brand {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .footer-emblem {
+    width: 42px;
+    height: 42px;
+    background: #d4a24a;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='9' r='4'/><path d='M12 13v8M8 21h8'/></svg>") center/contain no-repeat;
+    flex-shrink: 0;
+  }
+  .footer-brand h4 {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .footer-brand p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #94a3b8;
+    margin-top: 14px;
+  }
+  .footer-col h5 {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .footer-col ul li {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .footer-col ul li a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #cbd5e1;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a::before {
+    content: '›';
+    color: #f97316;
+    font-weight: 700;
+  }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-contact p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+  .visitor-count {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .visitor-count span {
+    width: 22px;
+    height: 26px;
+    background: #ffffff;
+    color: #0a1e42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 3px;
+  }
+  .updated {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .updated strong { color: #fff; display: block; margin-top: 2px; }
+
+  .footer-bottom {
+    border-top: 1px solid #1e3a5f;
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .footer-social a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: background 0.2s;
+  }
+  .footer-social a:hover { background: #f97316; }
+  .footer-social svg { width: 16px; height: 16px; }
+
+  .footer-legal { font-size: 12px; color: #94a3b8; }
+  .footer-legal-links { display: flex; gap: 24px; font-size: 12px; }
+  .footer-legal-links a { color: #cbd5e1; }
+  .footer-legal-links a:hover { color: #fff; }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 50;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    .websites-grid { grid-template-columns: repeat(3, 1fr); }
+    .divisions-grid { grid-template-columns: repeat(3, 1fr); }
+    .districts-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(4, 1fr); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .websites-grid, .divisions-grid, .districts-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .header-dept-title { font-size: 28px; }
+    .header-search { position: static; margin-top: 16px; }
+    .main-nav ul { flex-wrap: wrap; }
+    section { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <div class="top-bar-emblem"></div>
+    GOVERNMENT OF MAHARASHTRA
+  </div>
+  <div class="top-bar-right">
+    <div class="font-controls">
+      <span>A-</span><span>A</span><span>A+</span>
+    </div>
+    <div class="lang-controls">
+      <span>मराठी</span>
+      <span>हिंदी</span>
+      <span class="active">English</span>
+    </div>
+    <div class="top-search">
+      <input type="text" placeholder="Search...">
+      <button aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-center">
+        <div class="header-govt-name">Government of Maharashtra</div>
+    <h1 class="header-dept-title">Revenue Department</h1>
+  </div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav class="main-nav">
+  <ul>
+    <li><a href="#" class="active">
+      <svg width="14" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+      Home
+    </a>
+  </ul>
+</nav>
+
+<!-- ===== MAIN WEBSITES ===== -->
+<section>
+  <div class="section-title">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+    Main Websites
+  </div>
+  <div class="websites-grid">
+
+    <div class="website-card">
+      <div class="card-icon-wrap icon-bg-pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3h8l3 3v15H5V3z"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+      </div>
+      <div class="card-title">RFD Maharashtra</div>
+      <div class="card-subtitle">Revenue & Forest Department</div>
+      <a href="https://rfd.maharashtra.gov.in" class="card-link">rfd.maharashtra.gov.in</a>
+    </div>
+
+    <div class="website-card">
+      <div class="card-icon-wrap icon-bg-orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="4" width="10" height="12" rx="1"/><path d="M5 20h14M8 20v-4M16 20v-4"/></svg>
+      </div>
+      <div class="card-title">IGR Maharashtra</div>
+      <div class="card-subtitle">Inspector General of Registration</div>
+      <a href="https://igrmaharashtra.gov.in" class="card-link">igrmaharashtra.gov.in</a>
+    </div>
+
+    <div class="website-card">
+      <div class="card-icon-wrap icon-bg-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3h8l3 3v15H5V3z"/><path d="M9 13l2 2 4-4"/></svg>
+      </div>
+      <div class="card-title">Bhumi Abhilekh</div>
+      <div class="card-subtitle">Maharashtra Bhumi Abhilekh</div>
+      <a href="https://uatbhumiabhilekh.mahabhumi.gov.in" class="card-link">uatbhumiabhilekh.mahabhumi.gov.in</a>
+    </div>
+
+    <div class="website-card">
+      <div class="card-icon-wrap icon-bg-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20l5-7 4 5 3-4 6 6"/><path d="M3 20h18"/><circle cx="17" cy="6" r="1.5"/></svg>
+      </div>
+      <div class="card-title">Mahapanand</div>
+      <div class="card-subtitle">Land Records (Pahani) Maharashtra</div>
+      <a href="https://mahapanand.mahabhumi.gov.in" class="card-link">mahapanand.mahabhumi.gov.in</a>
+    </div>
+
+    <div class="website-card">
+      <div class="card-icon-wrap icon-bg-peach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3l7 7-4 4-7-7z"/><path d="M10 7L3 14l4 4 7-7"/><path d="M4 20l3-3"/></svg>
+      </div>
+      <div class="card-title">Mahakhanij</div>
+      <div class="card-subtitle">Mines & Minerals (Revenue Department)</div>
+      <a href="https://mahakhanij.maharashtra.gov.in" class="card-link">mahakhanij.maharashtra.gov.in</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== DIVISIONAL COMMISSIONERS ===== -->
+<section>
+  <div class="section-title">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M4 21V10M20 21V10M6 10V7l6-4 6 4v3M9 21v-6h6v6"/></svg>
+    Divisional Commissioners
+  </div>
+  <div class="divisions-grid">
+
+    <div class="division-card">
+      <div class="division-icon-wrap icon-bg-pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V11l8-6 8 6v10"/><path d="M9 21v-5h6v5"/><path d="M4 21h16"/><path d="M8 11h8"/></svg>
+      </div>
+      <div class="division-name-en">Nagpur</div>
+      <div class="division-name-mr">नागपूर विभाग</div>
+      <a href="https://divcomnagpur.maharashtra.gov.in/" class="division-link">nagpur.maharashtra.gov.in</a>
+    </div>
+
+    <div class="division-card">
+      <div class="division-icon-wrap icon-bg-yellow">
+        <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V13l8-8 8 8v8"/><circle cx="12" cy="10" r="1.5"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <div class="division-name-en">Chhatrapati<br>Sambhaji Nagar</div>
+      <div class="division-name-mr">संभाजीनगर विभाग</div>
+      <a href="https://divcomcsn.maharashtra.gov.in/" class="division-link">chhatrapatisambhajinagar.maharashtra.gov.in</a>
+    </div>
+
+    <div class="division-card">
+      <div class="division-icon-wrap icon-bg-teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 21V11l6-6 6 6v10"/><path d="M10 21v-5h4v5"/><circle cx="12" cy="9" r="1"/></svg>
+      </div>
+      <div class="division-name-en">Kokan</div>
+      <div class="division-name-mr">कोकण विभाग</div>
+      <a href="https://divcomkonkan.gov.in/" class="division-link">konkan.maharashtra.gov.in</a>
+    </div>
+
+    <div class="division-card">
+      <div class="division-icon-wrap icon-bg-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 21V12l7-7 7 7v9"/><path d="M9 21v-6h6v6"/><path d="M12 3v2"/></svg>
+      </div>
+      <div class="division-name-en">Pune</div>
+      <div class="division-name-mr">पुणे विभाग</div>
+      <a href="https://divcompune.maharashtra.gov.in/mr/" class="division-link">pune.maharashtra.gov.in</a>
+    </div>
+
+    <div class="division-card">
+      <div class="division-icon-wrap icon-bg-peach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V12l8-7 8 7v9"/><path d="M8 21v-6h8v6"/><circle cx="12" cy="10" r="1.2"/></svg>
+      </div>
+      <div class="division-name-en">Nashik</div>
+      <div class="division-name-mr">नाशिक विभाग</div>
+      <a href="https://divcomnashik.maharashtra.gov.in/" class="division-link">nashik.maharashtra.gov.in</a>
+    </div>
+
+    <div class="division-card">
+      <div class="division-icon-wrap icon-bg-mauve">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V11l8-6 8 6v10"/><path d="M9 21v-5h6v5"/><path d="M12 3v2"/></svg>
+      </div>
+      <div class="division-name-en">Amravati</div>
+      <div class="division-name-mr">अमरावती विभाग</div>
+      <a href="https://amravatidivision.gov.in/" class="division-link">amravati.maharashtra.gov.in</a>
+    </div>
+
+  </div>
+  
+</section>
+
+<!-- ===== DISTRICT COLLECTOR OFFICES ===== -->
+<section>
+  <div class="district-header">
+    <div class="section-title" style="margin-bottom:0;">
+      <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h2M13 11h2M9 8h2M13 8h2"/></svg>
+      District Collector Offices (All 36 Districts)
+    </div>
+   
+  </div>
+
+  <div class="districts-grid">
+
+    <div class="district-block">
+      <div class="district-block-header">
+        <div class="district-block-title">
+          <span style="color:#5ba569;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20l5-7 4 5 3-4 6 6"/><path d="M3 20h18"/><circle cx="17" cy="6" r="1.5"/></svg>
+          </span>
+          Kokan Division
+        </div>
+        <span class="district-count-badge">7 Districts</span>
+      </div>
+      <ul class="district-list">
+        <li><a href="https://mumbaicity.gov.in" target="_blank" rel="noopener noreferrer">Mumbai City</a></li>
+        <li><a href="https://raigad.gov.in" target="_blank" rel="noopener noreferrer">Raigad</a></li>
+        <li><a href="https://mumbaisuburban.gov.in" target="_blank" rel="noopener noreferrer">Mumbai Suburban</a></li>
+        <li><a href="https://ratnagiri.gov.in" target="_blank" rel="noopener noreferrer">Ratnagiri</a></li>
+        <li><a href="https://thane.gov.in" target="_blank" rel="noopener noreferrer">Thane</a></li>
+        <li><a href="https://sindhudurg.gov.in" target="_blank" rel="noopener noreferrer">Sindhudurg</a></li>
+        <li><a href="https://palghar.gov.in" target="_blank" rel="noopener noreferrer">Palghar</a></li>
+      </ul>
+      
+    </div>
+
+    <div class="district-block">
+      <div class="district-block-header">
+        <div class="district-block-title">
+          <span style="color:#5c8ac0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 21V12l7-7 7 7v9"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          Pune Division
+        </div>
+        <span class="district-count-badge">5 Districts</span>
+      </div>
+      <ul class="district-list">
+        <li><a href="https://pune.gov.in" target="_blank" rel="noopener noreferrer">Pune</a></li><li><a href="https://solapur.gov.in" target="_blank" rel="noopener noreferrer">Solapur</a></li>
+        <li><a href="https://www.satara.gov.in" target="_blank" rel="noopener noreferrer">Satara</a></li><li><a href="https://kolhapur.gov.in" target="_blank" rel="noopener noreferrer">Kolhapur</a></li>
+        <li><a href="https://sangli.gov.in" target="_blank" rel="noopener noreferrer">Sangli</a></li>
+      </ul>
+      
+    </div>
+
+    <div class="district-block">
+      <div class="district-block-header">
+        <div class="district-block-title">
+          <span style="color:#a26fa0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V12l8-7 8 7v9"/><path d="M8 21v-6h8v6"/></svg>
+          </span>
+          Nashik Division
+        </div>
+        <span class="district-count-badge">5 Districts</span>
+      </div>
+      <ul class="district-list">
+        <li><a href="https://nashik.gov.in" target="_blank" rel="noopener noreferrer">Nashik</a></li><li><a href="https://nandurbar.gov.in" target="_blank" rel="noopener noreferrer">Nandurbar</a></li>
+        <li><a href="https://dhule.gov.in" target="_blank" rel="noopener noreferrer">Dhule</a></li><li><a href="https://ahmednagar.gov.in" target="_blank" rel="noopener noreferrer">Ahilyanagar (Ahmednagar)</a></li>
+        <li><a href="https://jalgaon.gov.in" target="_blank" rel="noopener noreferrer">Jalgaon</a></li>
+      </ul>
+     
+    </div>
+
+    <div class="district-block">
+      <div class="district-block-header">
+        <div class="district-block-title">
+          <span style="color:#d99456;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V13l8-8 8 8v8"/><circle cx="12" cy="10" r="1.5"/></svg>
+          </span>
+          <span style="color:#d99456;">Chhatrapati Sambhajinagar Division</span>
+        </div>
+        <span class="district-count-badge">8 Districts</span>
+      </div>
+      <ul class="district-list">
+        <li><a href="https://chhatrapatisambhajinagar.gov.in" target="_blank" rel="noopener noreferrer">Chhatrapati Sambhajinagar</a></li><li><a href="https://nanded.gov.in" target="_blank" rel="noopener noreferrer">Nanded</a></li>
+        <li><a href="https://jalna.gov.in" target="_blank" rel="noopener noreferrer">Jalna</a></li><li><a href="https://parbhani.gov.in" target="_blank" rel="noopener noreferrer">Parbhani</a></li>
+        <li><a href="https://beed.gov.in" target="_blank" rel="noopener noreferrer">Beed</a></li><li><a href="https://latur.gov.in" target="_blank" rel="noopener noreferrer">Latur</a></li>
+        <li><a href="https://hingoli.gov.in" target="_blank" rel="noopener noreferrer">Hingoli</a></li><li><a href="https://osmanabad.gov.in" target="_blank" rel="noopener noreferrer">Dharashiv (Osmanabad)</a></li>
+      </ul>
+      
+    </div>
+
+    <div class="district-block">
+      <div class="district-block-header">
+        <div class="district-block-title">
+          <span style="color:#4a9c96;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V11l8-6 8 6v10"/><path d="M9 21v-5h6v5"/></svg>
+          </span>
+          Amravati Division
+        </div>
+        <span class="district-count-badge">5 Districts</span>
+      </div>
+      <ul class="district-list">
+        <li><a href="https://amravati.gov.in" target="_blank" rel="noopener noreferrer">Amravati</a></li><li><a href="https://washim.gov.in" target="_blank" rel="noopener noreferrer">Washim</a></li>
+        <li><a href="https://akola.gov.in" target="_blank" rel="noopener noreferrer">Akola</a></li><li><a href="https://yavatmal.gov.in" target="_blank" rel="noopener noreferrer">Yavatmal</a></li>
+        <li><a href="https://buldhana.gov.in" target="_blank" rel="noopener noreferrer">Buldhana</a></li>
+      </ul>
+      
+    </div>
+
+    <div class="district-block">
+      <div class="district-block-header">
+        <div class="district-block-title">
+          <span style="color:#9a7bc0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V11l8-6 8 6v10"/><path d="M9 21v-5h6v5"/></svg>
+          </span>
+          Nagpur Division
+        </div>
+        <span class="district-count-badge">6 Districts</span>
+      </div>
+      <ul class="district-list">
+        <li><a href="https://nagpur.gov.in" target="_blank" rel="noopener noreferrer">Nagpur</a></li><li><a href="https://gondia.gov.in" target="_blank" rel="noopener noreferrer">Gondia</a></li>
+        <li><a href="https://wardha.gov.in" target="_blank" rel="noopener noreferrer">Wardha</a></li><li><a href="https://chanda.gov.in" target="_blank" rel="noopener noreferrer">Chandrapur</a></li>
+        <li><a href="https://bhandara.gov.in" target="_blank" rel="noopener noreferrer">Bhandara</a></li><li><a href="https://gadchiroli.gov.in" target="_blank" rel="noopener noreferrer">Gadchiroli</a></li>
+      </ul>
+      
+    </div>
+
+  </div>
+
+  <div class="info-banner">
+    <div class="info-banner-left">
+      <span class="info-banner-icon">i</span>
+      Find all district collector office websites to access.
+    </div>
+    
+  </div>
+</section>
+
+    
+    
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <div class="footer-brand">
+        <div class="footer-emblem"></div>
+        <div>
+          <h4>Revenue Department</h4>
+          <h4 style="font-weight:500;font-size:13px;">Government of Maharashtra</h4>
+        </div>
+      </div>
+      <p>Building a transparent and citizen-centric revenue administration</p>
+      <div class="footer-social" style="margin-top:20px;">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.998 2.998 0 00-2.11-2.117C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.388.569A2.998 2.998 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.998 2.998 0 002.11 2.117C4.495 20.5 12 20.5 12 20.5s7.505 0 9.388-.569a2.998 2.998 0 002.11-2.117C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.75 15.568V8.432L15.818 12 9.75 15.568z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.849.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Important Links</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Acts & Rules</a></li>
+        <li><a href="#">Government Resolutions</a></li>
+        <li><a href="#">Right to Information</a></li>
+        <li><a href="#">Citizen Charter</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Help & Support</h5>
+      <ul>
+        <li><a href="#">Grievance Redressal</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Directory</a></li>
+        <li><a href="#">Feedback</a></li>
+        <li><a href="#">Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h5>Contact Us</h5>
+      <p>Revenue Department, Government of Maharashtra</p>
+      <p>Madam Cama Road, Hutatma Rajguru Chowk,</p>
+      <p>Mantralaya, Mumbai - 400032</p>
+      <p style="margin-top:10px;"><strong style="color:#fff;">Email:</strong> rfd-mah@maharashtra.gov.in</p>
+      <p><strong style="color:#fff;">Phone:</strong> 022-2202 5151</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Visitor Count</h5>
+      <div class="visitor-count">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+      </div>
+      <div class="updated">
+        Last Updated:
+        <strong>07 May 2025</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-legal">© 2025 Revenue Department, Government of Maharashtra. All Rights Reserved.</div>
+    <div class="footer-legal-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Accessibility Statement</a>
+    </div>
+  </div>
+</footer>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a2942" stroke-width="2"><path d="M5 15l7-7 7 7"/></svg>
+</div>
+
+</body>
+</html>

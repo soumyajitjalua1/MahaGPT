@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER — Maharashtra State Emblem
+  ⚠️ Replace this file with the OFFICIAL emblem artwork provided by
+  DGIPR / your department before going live. Usage of the State Emblem
+  must comply with the State Emblem of India (Prohibition of Improper
+  Use) Act, 2005 and Maharashtra Government norms.
+  Keep the same filename (emblem.svg) so no code changes are needed.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="State Emblem placeholder">
+  <!-- Abacus / pedestal -->
+  <rect x="18" y="96" width="84" height="14" rx="3" fill="#1f3a67"/>
+  <rect x="26" y="110" width="68" height="8" rx="2" fill="#1f3a67"/>
+  <!-- Dharma Chakra on abacus -->
+  <g transform="translate(60,103)">
+    <circle r="6" fill="none" stroke="#fff" stroke-width="1.6"/>
+    <g stroke="#fff" stroke-width="1">
+      <line x1="0" y1="-6" x2="0" y2="6"/>
+      <line x1="-6" y1="0" x2="6" y2="0"/>
+      <line x1="-4.2" y1="-4.2" x2="4.2" y2="4.2"/>
+      <line x1="-4.2" y1="4.2" x2="4.2" y2="-4.2"/>
+    </g>
+  </g>
+  <!-- Central lion (front-facing, simplified silhouette) -->
+  <g fill="#1f3a67">
+    <ellipse cx="60" cy="60" rx="22" ry="26"/>
+    <circle cx="60" cy="38" r="15"/>
+    <!-- mane -->
+    <path d="M60 20 C40 22 34 40 38 56 C33 44 33 30 44 23 C50 18 70 18 76 23 C87 30 87 44 82 56 C86 40 80 22 60 20z"/>
+    <!-- ears -->
+    <circle cx="49" cy="27" r="4"/>
+    <circle cx="71" cy="27" r="4"/>
+    <!-- front legs -->
+    <rect x="46" y="72" width="9" height="24" rx="4"/>
+    <rect x="65" y="72" width="9" height="24" rx="4"/>
+  </g>
+  <!-- Side lions (profiles, simplified) -->
+  <g fill="#2c4a7c">
+    <path d="M30 62 a14 18 0 0 1 14 -16 v40 h-10 a10 10 0 0 1 -4 -8z"/>
+    <path d="M90 62 a14 18 0 0 0 -14 -16 v40 h10 a10 10 0 0 0 4 -8z"/>
+  </g>
+  <!-- Face details -->
+  <g fill="#fff">
+    <circle cx="54" cy="37" r="2"/>
+    <circle cx="66" cy="37" r="2"/>
+    <path d="M57 44 h6 l-3 4z"/>
+  </g>
+  <!-- Motto band -->
+  <text x="60" y="132" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="10" fill="#1f3a67" font-weight="700">सत्यमेव जयते</text>
+</svg>

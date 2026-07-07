@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Policies | MahaGPT — Government of Maharashtra</title>
+<meta name="description" content="Website policies of MahaGPT — Terms of Use, Privacy, Copyright, Hyperlinking, Accessibility and Archival policies.">
+<link rel="icon" type="image/svg+xml" href="assets/mahagpt-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to Main Content</a>
+
+<!-- ===== GIGW top strip: govt identity + accessibility ===== -->
+<div class="gigw-strip">
+  <div class="gigw-strip-in">
+    <div class="gigw-left"><span lang="mr">महाराष्ट्र शासन</span><span aria-hidden="true">|</span>GOVERNMENT OF MAHARASHTRA</div>
+    <div class="gigw-links">
+      <a href="screen-reader.html">Screen Reader Access</a>
+      <a href="sitemap.html">Sitemap</a>
+      <button onclick="toggleContrast()" aria-label="Toggle high contrast view" title="High contrast view">◐ Contrast</button>
+      <div class="seg" role="group" aria-label="Font size">
+        <button onclick="setFont(-1)" aria-label="Decrease font size">A-</button>
+        <button onclick="setFont(0)" aria-label="Default font size">A</button>
+        <button onclick="setFont(1)" aria-label="Increase font size">A+</button>
+      </div>
+      <div class="seg" role="group" aria-label="Select language" id="langSeg">
+        <button data-lang="mr" onclick="setLang('mr')" lang="mr">मराठी</button>
+        <button data-lang="hi" onclick="setLang('hi')" lang="hi">हिंदी</button>
+        <button data-lang="en" class="active" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Masthead: State Emblem + ownership (GIGW 5.1.1) ===== -->
+<div class="masthead">
+  <div class="masthead-in">
+    <a href="index.html" class="emblem-block" aria-label="Government of Maharashtra — Home">
+      <img src="assets/emblem.svg" alt="State Emblem — Government of Maharashtra">
+      <div class="org-names">
+        <b lang="mr">महाराष्ट्र शासन</b>
+        <strong>Government of Maharashtra</strong>
+        <span>Planning Department &bull; MITRA (Maharashtra Institution for Transformation)</span>
+      </div>
+    </a>
+    <div class="masthead-right">
+      <div class="stride">
+        <span class="stride-mark">ii</span>
+        <div class="stride-text"><b lang="mr">महाराष्ट्र</b><span>MahaSTRIDE</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Main navigation ===== -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-in">
+    <a href="index.html" class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2.5"/><text x="12" y="14.6" text-anchor="middle" font-size="6.5" fill="#fff" stroke="none" font-weight="700" font-family="Inter,sans-serif">AI</text><path d="M9 6V3.5M15 6V3.5M9 20.5V18M15 20.5V18M6 9H3.5M6 15H3.5M20.5 9H18M20.5 15H18"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>MahaGPT</h1>
+        <p data-i18n="tagline">AI Knowledge Assistant<br>Government of Maharashtra</p>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span data-i18n="home">Home</span></a>
+      <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/></svg><span data-i18n="about">About</span></a>
+      <div class="dropdown">
+        <a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H12v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M20 5.5A2.5 2.5 0 0017.5 3H12v16h5.5a2.5 2.5 0 012.5 2.5z"/></svg><span data-i18n="resources">Resources</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="dropdown-menu">
+          <a href="resources.html#grs">Government Resolutions (GRs)</a>
+          <a href="resources.html#acts">Acts, Rules &amp; Notifications</a>
+          <a href="resources.html#cabinet">Cabinet Decisions</a>
+          <a href="departments.html">Court Orders</a>
+        </div>
+      </div>
+      <a href="feedback.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20l1-5.4A8.5 8.5 0 1121 11.5z"/></svg><span>Feedback</span></a>
+      <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.7a16 16 0 006.2 6.2l1.1-1.15a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z"/></svg><span data-i18n="contact">Contact</span></a>
+      <form class="nav-search" role="search" onsubmit="return siteSearch(event)">
+        <input type="search" id="siteSearch" placeholder="Search..." aria-label="Search this website">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<header class="hero hero-sm">
+  <div class="hero-in">
+    <h2>Website Policies</h2>
+    <p>Terms of Use, Privacy, Copyright, Hyperlinking, Accessibility & Archival policies.</p>
+  </div>
+</header>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <div class="crumbs-in"><a href="index.html">Home</a><span class="sep">/</span><span>Website Policies</span></div>
+</nav>
+
+<main class="wrap" id="main">
+  <div class="section">
+    <div class="panel" id="terms">
+      <h3>Terms of Use</h3>
+      <p>This website is designed, developed and maintained by MITRA (Maharashtra Institution for Transformation) on behalf of the Planning Department, Government of Maharashtra. Though all efforts have been made to ensure the accuracy and currency of the content on this website, the same should not be construed as a statement of law or used for any legal purposes.</p>
+      <p>In case of any ambiguity or doubt, users are advised to verify/check with the Department(s) and/or other source(s), and to obtain appropriate professional advice. Under no circumstances will this Department be liable for any expense, loss or damage arising in connection with the use of this website.</p>
+      <p>These terms and conditions shall be governed by and construed in accordance with the Indian Laws. Any dispute arising under these terms and conditions shall be subject to the jurisdiction of the courts of Mumbai, Maharashtra.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel" id="privacy">
+      <h3>Privacy Policy</h3>
+      <p>This website does not automatically capture any specific personal information from you (like name, phone number or e-mail address) that allows us to identify you individually. If you choose to provide us with personal information — like filling the Feedback or Contact form — we use that information only to fulfil your request for information or services.</p>
+      <p>We gather certain information about the visit automatically, such as the Internet Protocol (IP) address, domain name, browser type, operating system, date and time of the visit and the pages visited. We make no attempt to link these addresses with the identity of individuals visiting our site unless an attempt to damage the site has been detected.</p>
+      <p>Questions typed into the MahaGPT chatbot are processed only to generate a response and improve service quality, and are handled as per applicable Government of India and Government of Maharashtra data protection norms.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel" id="copyright">
+      <h3>Copyright Policy</h3>
+      <p>Material featured on this website may be reproduced free of charge in any format or media without requiring specific permission, subject to the material being reproduced accurately and not being used in a derogatory manner or in a misleading context. Where the material is being published or issued to others, the source must be prominently acknowledged.</p>
+      <p>However, the permission to reproduce this material does not extend to any material on this site which is identified as being the copyright of a third party. Authorisation to reproduce such material must be obtained from the copyright holders concerned.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel" id="hyperlink">
+      <h3>Hyperlinking Policy</h3>
+      <h4>Links to external websites</h4>
+      <p>At many places on this website, you will find links to other websites/portals (such as the GR Portal, Bombay High Court, eCourts, and the National Portal of India). These links have been placed for your convenience. Government of Maharashtra is not responsible for the contents and reliability of the linked websites and does not necessarily endorse the views expressed in them. Mere presence of a link or its listing on this website should not be assumed as endorsement of any kind. We cannot guarantee that these links will work all the time and we have no control over the availability of linked pages.</p>
+      <h4>Links to this website by other sites</h4>
+      <p>Prior permission is required before hyperlinks are directed from any website to this site. Permission for the same, stating the nature of the content on the page from which the link has to be given and the exact language of the hyperlink, should be obtained by sending a request to the web information manager.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel" id="accessibility">
+      <h3>Accessibility Statement</h3>
+      <p>We are committed to ensuring that this website is accessible to all users irrespective of device in use, technology or ability. It has been built with the aim of providing maximum accessibility and usability to its visitors, and endeavours to conform to <strong>Level AA of the Web Content Accessibility Guidelines (WCAG) 2.1</strong> laid down by the World Wide Web Consortium (W3C), and to the <strong>Guidelines for Indian Government Websites and Apps (GIGW) 3.0</strong>.</p>
+      <ul>
+        <li>Text size can be increased or decreased using the A- / A / A+ controls in the header</li>
+        <li>A high-contrast viewing option is available in the header</li>
+        <li>Content is available in Marathi, Hindi and English</li>
+        <li>A "Skip to Main Content" link is provided for keyboard and screen reader users</li>
+        <li>All images carry appropriate alternate text; data tables carry proper header markup</li>
+        <li>Visible keyboard focus is provided on all interactive elements</li>
+      </ul>
+      <p>If you face any difficulty in accessing any part of this website, please write to us through the <a href="feedback.html">Feedback</a> page. Please mention the nature of the problem along with the web page address on which the problem was faced.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel" id="archival">
+      <h3>Content Archival Policy</h3>
+      <p>Content on this website that becomes outdated (such as superseded GRs, expired notifications and past announcements) is either removed from the live website or moved to the archives section after its expiry/validity date, as per the approved Content Archival Policy of the Department. Archived content remains accessible on request for record purposes.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel" id="help">
+      <h3>Help</h3>
+      <p>Information published on this website is available in HTML and, in some cases, in Portable Document Format (PDF). To view PDF files, you need a PDF reader such as Adobe Acrobat Reader (free download) or an equivalent open-source viewer.</p>
+      <p>If you are unable to access a document in the provided format, you may write to us through the <a href="contact.html">Contact Us</a> page — we will endeavour to make the information available in an alternative accessible format.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ===== GIGW footer ===== -->
+<footer>
+  <div class="foot-policy">
+    <div class="foot-policy-in">
+      <a href="policies.html">Website Policies</a>
+      <a href="policies.html#terms">Terms of Use</a>
+      <a href="policies.html#privacy">Privacy Policy</a>
+      <a href="policies.html#copyright">Copyright Policy</a>
+      <a href="policies.html#hyperlink">Hyperlinking Policy</a>
+      <a href="policies.html#accessibility">Accessibility Statement</a>
+      <a href="screen-reader.html">Screen Reader Access</a>
+      <a href="sitemap.html">Sitemap</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="policies.html#help">Help</a>
+    </div>
+  </div>
+
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="assets/emblem.svg" alt="State Emblem — Government of Maharashtra" style="height:44px;width:auto">
+      <div><b>Government of Maharashtra</b><span lang="mr">महाराष्ट्र शासन</span></div>
+    </div>
+    <div class="badges" aria-label="Compliance">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>WCAG 2.1 AA</span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>GIGW 3.0</span>
+    </div>
+    <div class="socials">
+      <span data-i18n="follow">Follow us on :</span>
+      <a class="soc fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V13h2.7v8z"/></svg></a>
+      <a class="soc x" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.1 8.1L22.2 21h-6.6l-5.1-6.2L4.6 21H1.3l7.6-8.7L1.8 3h6.7l4.6 5.7zM16.6 19h1.8L7.4 4.9H5.5z"/></svg></a>
+      <a class="soc yt" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 12s0-3.3-.4-4.8a2.5 2.5 0 00-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 001.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.5.4-4.8.4-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+    </div>
+  </div>
+
+  <div class="foot-disclaimer">
+    Content owned, maintained and updated by <b>Planning Department, Government of Maharashtra</b>.<br>
+    Designed, Developed and Hosted by <b>MITRA (Maharashtra Institution for Transformation)</b>.<br>
+    Useful links: <a href="https://www.india.gov.in" target="_blank" rel="noopener">National Portal of India</a> &nbsp;|&nbsp;
+    <a href="https://www.maharashtra.gov.in" target="_blank" rel="noopener">Government of Maharashtra</a> &nbsp;|&nbsp;
+    <a href="https://gr.maharashtra.gov.in" target="_blank" rel="noopener">GR Portal</a>
+  </div>
+
+  <div class="foot-meta">
+    <span>© 2025, <span data-i18n="rights">All Rights Reserved</span></span>
+    <span>Last Updated: <b id="lastUpdated">02 July 2026</b></span>
+    <span>Visitors: <b id="visitorCount">—</b></span>
+    <span>Best viewed in latest versions of Chrome, Firefox, Edge &amp; Safari</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

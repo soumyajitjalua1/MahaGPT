@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departments | MahaGPT — Government of Maharashtra</title>
+<meta name="description" content="Explore information and services offered by Government of Maharashtra departments.">
+<link rel="icon" type="image/svg+xml" href="assets/mahagpt-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ============ Departments page (matches mockup) ============ */
+.dept-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.dept-header-in{max-width:1180px;margin:0 auto;padding:.7rem 1.5rem;display:flex;align-items:center;gap:0.9rem}
+.dh-brand{display:flex;align-items:center;gap:.7rem}
+.dh-brand img{height:33px;width:auto}
+.dh-brand b{display:block;font-size:.92rem;color:#111}
+.dh-brand span{display:block;font-size:.88rem;color:#333;font-family:'Noto Sans Devanagari'}
+.dh-nav{display:flex;align-items:center;gap:.3rem;margin:0 auto}
+.dh-nav a{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.05rem;font-size:.95rem;font-weight:600;color:#334155;border-radius:8px;position:relative}
+.dh-nav a:hover{background:#f1f5f9;color:var(--navy)}
+.dh-nav a.active{color:var(--navy)}
+.dh-nav a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:3px;background:var(--navy);border-radius:3px}
+.dh-nav svg{width:7px;height:7px}
+.dh-right{display:flex;align-items:center;gap:1rem}
+.dh-lang{border:0;background:transparent;font-family:inherit;font-size:.92rem;font-weight:600;color:#334155;padding:.4rem .2rem;cursor:pointer}
+.dh-divider{width:1px;height:25px;background:var(--line)}
+.dh-cta{display:flex;align-items:center;gap:.6rem;background:var(--navy);color:#fff;border-radius:12px;padding:.55rem 1rem}
+.dh-cta:hover{background:var(--blue)}
+.dh-cta .bot{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.dh-cta .bot svg{width:20px;height:20px}
+.dh-cta b{display:block;font-size:.95rem;line-height:1.1}
+.dh-cta span{display:block;font-size:.68rem;color:#c8d6f2}
+
+/* Hero */
+.dept-hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#eaf1fb 0%,#dce9f9 55%,#cfе2f6 100%);background:linear-gradient(100deg,#eaf1fb 0%,#dce9f9 55%,#cfe2f6 100%);border-bottom:1px solid #d7e2f3}
+.dept-hero-in{max-width:1480px;margin:0 auto;padding:2.6rem 1.5rem 2.8rem;position:relative;z-index:2;display:flex;align-items:flex-start;gap:2rem;flex-wrap:wrap}
+.dept-hero h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;color:#0f1c33;letter-spacing:-.5px}
+.dept-hero p{margin-top:.55rem;font-size:1.05rem;color:#3d4f6e;max-width:560px;line-height:1.55}
+.dept-search{margin-left:auto;position:relative;min-width:320px;flex:0 0 380px;align-self:center}
+.dept-search input{width:100%;border:1px solid #d7e2f3;border-radius:12px;background:#fff;padding:.95rem 1.1rem .95rem 2.9rem;font-size:.98rem;font-family:inherit;color:var(--ink);outline:none;box-shadow:0 4px 16px rgba(15,40,90,.07)}
+.dept-search input:focus{border-color:var(--blue-bright);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.dept-search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:#8aa0c4}
+.hero-building{position:absolute;right:26%;bottom:-6px;z-index:1;opacity:.5;pointer-events:none}
+.hero-building svg{height:200px;width:auto}
+
+/* Grid */
+.dept-grid{max-width:1480px;margin:0 auto;padding:1.6rem 1.5rem 2.4rem;display:grid;grid-template-columns:repeat(6,1fr);gap:1.05rem}
+.dept-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.55rem;box-shadow:0 2px 10px rgba(15,40,90,.04);transition:transform .16s,box-shadow .16s,border-color .16s}
+.dept-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,40,90,.12);border-color:#c9d8f0}
+.dc-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dc-icon svg{width:23px;height:23px}
+.dept-card h6{font-size:.92rem;font-weight:700;color:#12141a;line-height:1.38;flex:1}
+.dc-arrow{color:var(--blue-bright)}
+.dc-arrow svg{width:17px;height:17px;transition:transform .15s}
+.dept-card:hover .dc-arrow svg{transform:translateX(4px)}
+.no-results{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.5rem 0;font-size:1rem;display:none}
+
+/* Footer (mockup style) */
+.dept-foot{background:var(--navy-dark);color:#c9d6ef;margin-top:1rem}
+@media(max-width:1350px){.dept-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1000px){.dept-grid{grid-template-columns:repeat(3,1fr)}.dh-nav{display:none}.hero-building{display:none}}
+@media(max-width:700px){.dept-grid{grid-template-columns:repeat(2,1fr)}.dept-search{flex:1 1 100%;min-width:0}}
+@media(max-width:480px){.dept-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to Main Content</a>
+
+<!-- ================= Header (mockup style) ================= -->
+<header class="dept-header">
+  <div class="dept-header-in">
+    <a href="index.html" class="dh-brand" aria-label="Government of Maharashtra — Home">
+      <img src="assets/emblem.svg" alt="State Emblem — Government of Maharashtra">
+      <div>
+        <b>Government of Maharashtra</b>
+        <span lang="mr">महाराष्ट्र शासन</span>
+      </div>
+    </a>
+
+    <nav class="dh-nav" aria-label="Main navigation">
+      <a href="index.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+      <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/></svg>About</a>
+      <a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H12v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M20 5.5A2.5 2.5 0 0017.5 3H12v16h5.5a2.5 2.5 0 012.5 2.5z"/></svg>Resources <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="width:12px;height:12px"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.7a16 16 0 006.2 6.2l1.1-1.15a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z"/></svg>Contact</a>
+    </nav>
+
+    <div class="dh-right">
+      <select class="dh-lang" aria-label="Select language" onchange="setLang(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="mr">मराठी</option>
+      </select>
+      <div class="dh-divider"></div>
+      <a href="index.html" class="dh-cta" aria-label="Open MahaGPT AI Assistant">
+        <span class="bot" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="14" y="18" width="36" height="30" rx="10" fill="#fff"/><circle cx="25" cy="32" r="4" fill="#0f2c66"/><circle cx="39" cy="32" r="4" fill="#0f2c66"/><rect x="26" y="41" width="12" height="3" rx="1.5" fill="#0f2c66"/><line x1="32" y1="18" x2="32" y2="11" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="9" r="3" fill="#fff"/></svg>
+        </span>
+        <span><b>MahaGPT</b><span>AI Assistant</span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="dept-hero">
+  <div class="hero-building" aria-hidden="true">
+    <!-- light watercolor-style government building line art -->
+    <svg viewBox="0 0 420 210" fill="none" stroke="#7d9cc9" stroke-width="1.6">
+      <!-- central dome -->
+      <path d="M210 18 v10"/><circle cx="210" cy="15" r="3"/>
+      <path d="M182 74 a28 34 0 0 1 56 0z" fill="#dbe7f7"/>
+      <path d="M176 74 h68 v10 h-68z" fill="#e8f0fb"/>
+      <path d="M186 84 v34 M198 84 v34 M210 84 v34 M222 84 v34 M234 84 v34"/>
+      <rect x="176" y="84" width="68" height="34" fill="none"/>
+      <!-- main block -->
+      <rect x="120" y="118" width="180" height="52" fill="#eef4fc"/>
+      <path d="M132 128 v32 M150 128 v32 M168 128 v32 M186 128 v32 M204 128 v32 M222 128 v32 M240 128 v32 M258 128 v32 M276 128 v32"/>
+      <!-- side towers -->
+      <path d="M96 96 a16 20 0 0 1 32 0z" fill="#dbe7f7"/><rect x="96" y="96" width="32" height="74" fill="#eef4fc"/>
+      <path d="M292 96 a16 20 0 0 1 32 0z" fill="#dbe7f7"/><rect x="292" y="96" width="32" height="74" fill="#eef4fc"/>
+      <path d="M104 108 v54 M112 108 v54 M120 108 v54 M300 108 v54 M308 108 v54 M316 108 v54"/>
+      <!-- wings -->
+      <rect x="40" y="134" width="56" height="36" fill="#f3f7fd"/>
+      <rect x="324" y="134" width="56" height="36" fill="#f3f7fd"/>
+      <path d="M52 142 v22 M66 142 v22 M80 142 v22 M336 142 v22 M350 142 v22 M364 142 v22"/>
+      <!-- ground + trees -->
+      <path d="M20 170 h380" stroke-width="2"/>
+      <circle cx="30" cy="158" r="12" fill="#dcebdd" stroke="#9dbfa0"/>
+      <circle cx="396" cy="156" r="14" fill="#dcebdd" stroke="#9dbfa0"/>
+      <!-- clouds -->
+      <path d="M60 46 q14 -14 30 -4 q10 -10 24 -2" opacity=".5"/>
+      <path d="M320 36 q16 -12 32 -2" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="dept-hero-in">
+    <div>
+      <h2>Departments</h2>
+      <p>Explore information and services offered by Government of Maharashtra departments.</p>
+    </div>
+    <div class="dept-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="deptSearch" placeholder="Search department..." aria-label="Search department" oninput="filterDepts()">
+    </div>
+  </div>
+</section>
+
+<!-- ================= Departments grid ================= -->
+<main id="main">
+  <div class="dept-grid" id="deptGrid" aria-live="polite"></div>
+  <p class="no-results" id="noResults">No department found matching your search.</p>
+</main>
+
+<!-- ================= Footer (mockup style) ================= -->
+<footer class="dept-foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="assets/emblem.svg" alt="State Emblem — Government of Maharashtra" style="height:44px;width:auto">
+      <div><b>Government of Maharashtra</b><span lang="mr">महाराष्ट्र शासन</span></div>
+    </div>
+    <div class="copy">© 2025, All Rights Reserved</div>
+    <div class="foot-links">
+      <a href="policies.html#privacy">Privacy Policy</a>
+      <a href="policies.html#terms">Terms of Use</a>
+      <a href="policies.html">Disclaimer</a>
+      <a href="policies.html#accessibility">Accessibility Statement</a>
+      <a href="policies.html#help">Help</a>
+    </div>
+    <div class="socials">
+      <span>Follow us on :</span>
+      <a class="soc fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V13h2.7v8z"/></svg></a>
+      <a class="soc x" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.1 8.1L22.2 21h-6.6l-5.1-6.2L4.6 21H1.3l7.6-8.7L1.8 3h6.7l4.6 5.7zM16.6 19h1.8L7.4 4.9H5.5z"/></svg></a>
+      <a class="soc yt" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 12s0-3.3-.4-4.8a2.5 2.5 0 00-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 001.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.5.4-4.8.4-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+/* =========================================================
+   Departments data — 👉 Riya: apne verified official URLs
+   yahan 'url' field mein paste karo (abhi placeholders hain)
+   ========================================================= */
+const ICONS = {
+  leaf:   '<path d="M6 18C6 10 12 5 20 5c0 8-5 14-13 14 0 0-1 0-1-1z"/><path d="M6 18c3-5 7-8 11-9" fill="none"/>',
+  hands:  '<circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3 19v-1a4 4 0 014-4h2a4 4 0 014 4v1M11 19v-1a4 4 0 014-4h2a4 4 0 014 4v1" fill="none"/>',
+  chip:   '<rect x="7" y="7" width="10" height="10" rx="2" fill="none"/><text x="12" y="14.2" text-anchor="middle" font-size="5" font-weight="700" stroke="none" fill="currentColor">AI</text><path d="M9.5 7V4.5M14.5 7V4.5M9.5 19.5V17M14.5 19.5V17M7 9.5H4.5M7 14.5H4.5M19.5 9.5H17M19.5 14.5H17" fill="none"/>',
+  rupee:  '<path d="M7 4h10M7 8h10M7 4c6 0 6 8 0 8 4 0 6 2 8 8" fill="none" stroke-linecap="round"/>',
+  cart:   '<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.6 11h10.8L21 8H7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  bank:   '<path d="M3 9l9-5 9 5H3z"/><path d="M5 10v7M9 10v7M15 10v7M19 10v7" fill="none"/><path d="M3 19h18v2H3z"/>',
+  book:   '<path d="M4 5.5A2.5 2.5 0 016.5 3H12v16H6.5A2.5 2.5 0 004 21.5z" fill="none"/><path d="M20 5.5A2.5 2.5 0 0017.5 3H12v16h5.5a2.5 2.5 0 012.5 2.5z" fill="none"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" fill="none"/><path d="M9 12l2 2 4-4" fill="none" stroke-linecap="round"/>',
+  house:  '<path d="M3 10.5L12 3l9 7.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5V21h14V9.5" fill="none"/><rect x="10" y="14" width="4" height="7"/>',
+  factory:'<path d="M3 21V10l6 4v-4l6 4V7h6v14z"/><rect x="6" y="16" width="2.5" height="3" fill="#fff" stroke="none"/><rect x="11" y="16" width="2.5" height="3" fill="#fff" stroke="none"/><rect x="16" y="16" width="2.5" height="3" fill="#fff" stroke="none"/>',
+  scales: '<path d="M12 3v18M8 21h8M6 6h12" fill="none" stroke-linecap="round"/><path d="M6 6l-3 6a3.2 3.2 0 006 0zM18 6l-3 6a3.2 3.2 0 006 0z" fill="none" stroke-linejoin="round"/>',
+  marathi:'<text x="12" y="17" text-anchor="middle" font-size="15" font-weight="700" stroke="none" fill="currentColor" font-family="Noto Sans Devanagari">अ</text>',
+  medical:'<rect x="4" y="6" width="16" height="14" rx="2.5" fill="none"/><path d="M9 6V4.5A1.5 1.5 0 0110.5 3h3A1.5 1.5 0 0115 4.5V6" fill="none"/><path d="M12 10v6M9 13h6" fill="none" stroke-linecap="round"/>',
+  people: '<circle cx="9" cy="8" r="2.6"/><circle cx="16.5" cy="9.5" r="2.1"/><path d="M3.5 19v-1a5 5 0 015-5h1a5 5 0 015 5v1M14 19v-.5a4 4 0 014-4h.5a3.5 3.5 0 013 2" fill="none"/>',
+  family: '<circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="7" r="2.4"/><circle cx="12" cy="12" r="1.8"/><path d="M4 20v-1a4 4 0 014-4M20 20v-1a4 4 0 00-4-4M9 20v-.5a3 3 0 016 0v.5" fill="none"/>',
+  wheelchair:'<circle cx="12" cy="5" r="2"/><path d="M12 8v5h5l2.5 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 17.5a5 5 0 11-6-6" fill="none" stroke-linecap="round"/>',
+  chart:  '<rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="10" width="4" height="10" rx="1"/>',
+  health: '<path d="M12 21C7 17 3 13.6 3 9.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 3.5C21 13.6 17 17 12 21z"/><path d="M12 9v6M9 12h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  road:   '<path d="M12 3L3 20h18z" fill="none" stroke-linejoin="round"/><path d="M12 9v2M12 14v2" stroke-linecap="round"/>',
+  tree:   '<path d="M12 3l5 6h-3l4 5h-3.5l3.5 5H6l3.5-5H6l4-5H7z"/><rect x="11" y="19" width="2" height="3"/>',
+  village:'<path d="M4 20v-6l4-3 4 3v6z" fill="none" stroke-linejoin="round"/><path d="M12 20v-8l4-3 4 3v8z" fill="none" stroke-linejoin="round"/><path d="M2 20h20" stroke-linecap="round"/>',
+  school: '<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5" fill="none"/>',
+  skill:  '<circle cx="15" cy="5.5" r="2"/><path d="M13.5 9l-4 3 3 2.5-2 5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 12L7 10.5 4.5 13M13.5 9l4 1.5 2.5-1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  drop:   '<path d="M12 3c4 5 7 8.5 7 12a7 7 0 01-14 0c0-3.5 3-7 7-12z"/>',
+  monument:'<path d="M12 3l3 4h-6z"/><path d="M9 7h6v3H9z"/><path d="M5 12l7-4 7 4H5z"/><path d="M6 13v5M10 13v5M14 13v5M18 13v5" fill="none"/><path d="M4 20h16v1.5H4z"/>',
+  tribal: '<circle cx="12" cy="6" r="2.4"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  city:   '<rect x="4" y="9" width="6" height="12" fill="none"/><rect x="12" y="4" width="7" height="17" fill="none"/><path d="M6 12h2M6 15h2M6 18h2M14 7h3M14 10h3M14 13h3M14 16h3" stroke-linecap="round"/>',
+  waves:  '<path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke-linecap="round"/>',
+  tap:    '<path d="M6 8h8a4 4 0 014 4v2h-4v-2H6z"/><path d="M9 8V5h2M9 5H6" fill="none" stroke-linecap="round"/><path d="M16 17c0 1.4-1 2.5-1 2.5s-1-1.1-1-2.5 1-2.5 1-2.5 1 1.1 1 2.5z"/>',
+  mother: '<circle cx="10" cy="5.5" r="2.2"/><circle cx="15.5" cy="9" r="1.6"/><path d="M7 21v-6a3.5 3.5 0 013.5-3.5h.5a4 4 0 013.5 2l1.5 2.5M14 21v-4" fill="none" stroke-linecap="round"/>'
+};
+
+const DEPARTMENTS = [
+  {n:'Agriculture, Dairy Development, Animal Husbandry and Fisheries Department', i:'leaf',    c:'#16a34a', b:'#e6f6ec', url:'#'},
+  {n:'Co-operation, Textiles and Marketing Department',                          i:'hands',   c:'#2563eb', b:'#e7efff', url:'#'},
+  {n:'Electronics, Information Technology and Artificial Intelligence Department',i:'chip',   c:'#4f46e5', b:'#ebeafd', url:'#'},
+  {n:'Environment Department',                                                   i:'leaf',    c:'#16a34a', b:'#e6f6ec', url:'#'},
+  {n:'Finance Department',                                                       i:'rupee',   c:'#ea8a1e', b:'#fdf1e2', url:'#'},
+  {n:'Food, Civil Supplies and Consumer Protection Department',                  i:'cart',    c:'#ea580c', b:'#feeee2', url:'#'},
+  {n:'General Administration Department',                                        i:'bank',    c:'#2563eb', b:'#e7efff', url:'#'},
+  {n:'Higher and Technical Education Department',                                i:'book',    c:'#0e7490', b:'#e0f4f8', url:'#'},
+  {n:'Home Department',                                                          i:'shield',  c:'#dc2626', b:'#fde8e8', url:'#'},
+  {n:'Housing Department',                                                       i:'house',   c:'#2563eb', b:'#e7efff', url:'#'},
+  {n:'Industries, Energy and Labour Department',                                 i:'factory', c:'#ea8a1e', b:'#fdf1e2', url:'#'},
+  {n:'Law and Judiciary Department',                                             i:'scales',  c:'#16a34a', b:'#e6f6ec', url:'#'},
+  {n:'Marathi Language Department',                                              i:'marathi', c:'#ea8a1e', b:'#fdf1e2', url:'#'},
+  {n:'Medical Education and Drugs Department',                                   i:'medical', c:'#dc2626', b:'#fde8e8', url:'#'},
+  {n:'Minorities Development Department',                                        i:'people',  c:'#0e7490', b:'#e0f4f8', url:'#'},
+  {n:'Other Backward Bahujan Welfare Department',                                i:'family',  c:'#db2777', b:'#fce8f1', url:'#'},
+  {n:'Parliamentary Affairs Department',                                         i:'bank',    c:'#4f46e5', b:'#ebeafd', url:'#'},
+  {n:'Persons with Disabilities Welfare Department',                             i:'wheelchair',c:'#4f46e5',b:'#ebeafd', url:'#'},
+  {n:'Planning Department',                                                      i:'chart',   c:'#2563eb', b:'#e7efff', url:'#'},
+  {n:'Public Health Department',                                                 i:'health',  c:'#16a34a', b:'#e6f6ec', url:'#'},
+  {n:'Public Works Department',                                                  i:'road',    c:'#ea8a1e', b:'#fdf1e2', url:'#'},
+  {n:'Revenue and Forest Department',                                            i:'tree',    c:'#16a34a', b:'#e6f6ec', url:'revenue-department.html'},
+  {n:'Rural Development Department',                                             i:'village', c:'#0e7490', b:'#e0f4f8', url:'#'},
+  {n:'School Education and Sports Department',                                   i:'school',  c:'#ea580c', b:'#feeee2', url:'#'},
+  {n:'Skill Development and Entrepreneurship Department',                        i:'skill',   c:'#7c3aed', b:'#f0eafc', url:'#'},
+  {n:'Social Justice and Special Assistance Department',                         i:'family',  c:'#16a34a', b:'#e6f6ec', url:'#'},
+  {n:'Soil & Water Conservation Department',                                     i:'drop',    c:'#0284c7', b:'#e2f2fc', url:'#'},
+  {n:'Tourism and Cultural Affairs Department',                                  i:'monument',c:'#2563eb', b:'#e7efff', url:'#'},
+  {n:'Tribal Development Department',                                            i:'tribal',  c:'#c2410c', b:'#feeee2', url:'#'},
+  {n:'Urban Development Department',                                             i:'city',    c:'#2563eb', b:'#e7efff', url:'urban-development.html'},
+  {n:'Water Resources Department',                                               i:'waves',   c:'#0284c7', b:'#e2f2fc', url:'#'},
+  {n:'Water Supply and Sanitation Department',                                   i:'tap',     c:'#0284c7', b:'#e2f2fc', url:'#'},
+  {n:'Women and Child Development Department',                                   i:'mother',  c:'#db2777', b:'#fce8f1', url:'#'}
+];
+
+function renderDepts(list) {
+  const grid = document.getElementById('deptGrid');
+  grid.innerHTML = list.map(function (d) {
+    return '<a class="dept-card" href="' + d.url + '"' + (d.url.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<span class="dc-icon" style="background:' + d.b + ';color:' + d.c + '">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7">' + ICONS[d.i] + '</svg>' +
+      '</span>' +
+      '<h6>' + d.n + '</h6>' +
+      '<span class="dc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>' +
+    '</a>';
+  }).join('');
+  document.getElementById('noResults').style.display = list.length ? 'none' : 'block';
+}
+
+function filterDepts() {
+  const q = document.getElementById('deptSearch').value.trim().toLowerCase();
+  renderDepts(q ? DEPARTMENTS.filter(function (d) { return d.n.toLowerCase().includes(q); }) : DEPARTMENTS);
+}
+
+renderDepts(DEPARTMENTS);
+</script>
+</body>
+</html>
